@@ -203,6 +203,18 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:.01em}
 .tag{border-radius:999px;padding:4px 10px}
 @media(max-width:700px){.tabs{top:62px}h1{font-size:46px}nav{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5)}}
 @media (prefers-color-scheme:dark){body{background:radial-gradient(900px 500px at 85% -5%,#3a2a22 0,transparent 55%),radial-gradient(800px 600px at -10% 20%,#173a35 0,transparent 55%),#101d21}header{background:rgba(16,29,33,.72)}.tabs{background:rgba(16,29,33,.75)}nav{background:rgba(22,38,44,.85)}}
+
+/* Mobile fix v2: keep nav fixed to viewport */
+@media(max-width:700px){
+ header{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .cover{height:auto;min-height:180px}
+ .cover>svg{position:static;width:100%;height:auto;margin:0}
+ .title{left:16px;right:16px;max-width:calc(100% - 32px)}
+ h1{font-size:clamp(30px,9vw,42px);letter-spacing:.04em;line-height:1.15}
+ .tabs{top:8px;padding:6px;gap:3px}
+ .tabs button{min-width:0;padding:7px 0;font-size:13px}
+ .entry{grid-template-columns:54px minmax(0,1fr)}
+}
 </style>
 
 <header><div><div class="brand"><svg viewBox="0 0 52 40"><circle cx="36" cy="12" r="10" fill="#ed704a"/><path fill="#116960" d="M0 35 20 4 32 21 38 15 52 35Z"/><path fill="white" d="m12 21 8-12 8 12-8-5Z"/></svg>九州冬旅<em>KYUSHU</em></div><nav id="nav"></nav></div></header>
