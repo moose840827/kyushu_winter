@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>九州冬旅｜2026 隨行手冊</title><meta name="theme-color" content="#116960"><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>九州冬旅｜2026 隨行手冊</title><meta name="theme-color" content="#116960"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest">
 
 <!-- 手機與桌機版面 -->
 <style>
@@ -204,17 +204,18 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:.01em}
 @media(max-width:700px){.tabs{top:62px}h1{font-size:46px}nav{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5)}}
 @media (prefers-color-scheme:dark){body{background:radial-gradient(900px 500px at 85% -5%,#3a2a22 0,transparent 55%),radial-gradient(800px 600px at -10% 20%,#173a35 0,transparent 55%),#101d21}header{background:rgba(16,29,33,.72)}.tabs{background:rgba(16,29,33,.75)}nav{background:rgba(22,38,44,.85)}}
 
-/* Mobile fix v2: keep nav fixed to viewport */
 @media(max-width:700px){
  header{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}
- .cover{height:auto;min-height:180px}
- .cover>svg{position:static;width:100%;height:auto;margin:0}
- .title{left:16px;right:16px;max-width:calc(100% - 32px)}
- h1{font-size:clamp(30px,9vw,42px);letter-spacing:.04em;line-height:1.15}
+ .cover{height:190px;min-height:0}
+ .title{top:50%;left:16px;right:auto;max-width:72%}
+ h1{font-size:clamp(30px,8.5vw,38px);letter-spacing:.03em;line-height:1.15}
+ .title small{letter-spacing:.16em;font-size:11px}
  .tabs{top:8px;padding:6px;gap:3px}
  .tabs button{min-width:0;padding:7px 0;font-size:13px}
  .entry{grid-template-columns:54px minmax(0,1fr)}
 }
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.links{flex-direction:column;align-items:flex-start;gap:8px}.placepair{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
 
 <header><div><div class="brand"><svg viewBox="0 0 52 40"><circle cx="36" cy="12" r="10" fill="#ed704a"/><path fill="#116960" d="M0 35 20 4 32 21 38 15 52 35Z"/><path fill="white" d="m12 21 8-12 8 12-8-5Z"/></svg>九州冬旅<em>KYUSHU</em></div><nav id="nav"></nav></div></header>
@@ -1142,7 +1143,7 @@ const paths=['M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h3m2 0h3M8 17h3','M3 6l6-3 6
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
 const titles=['台北 → 熊本 → 福岡','太宰府 → 柳川 → 熊本','熊本 → 阿蘇 → 南阿蘇','南阿蘇 → 高千穗 → 熊本','熊本市區','熊本 → 台北'],themes=['冬季城市漫遊・光之藝術','古都散策・冬季水鄉','火山地景・空中遊覽・溫泉度假','森林秘境・峽谷遊船・觀光列車','歷史文化・在地美食・年末購物','旅程收尾・回台跨年'],tips=['19:00 進場看 teamLab。新幹線等入境後再買票，晚上記得帶防風外套。','退房時先處理大行李，隨身留一晚用品。柳川遊船後直接經大牟田到熊本。','09:57 搭阿蘇男孩。只帶過夜包，12:00 取車。直升機時段待確認，停飛可切換大觀峰方案。','划船待確認。13:00 離開高千穗，15:30 前還車，16:45 到阿蘇站，17:02 搭翡翠山翡翠。','百貨與餐廳可能提早打烊，先確認年末營業時間。今晚整理行李。','優先搭 08:05 機場巴士，08:25 為備用班次。出發前核對年末班表與站牌。'],hotel=[4,28,35,28,28,0],week='六日一二三四';
 let now=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}),d=now.startsWith('2026-12-')&&+now.slice(-2)>=26?+now.slice(-2)-26:0,view=0,plan=0;
-const map=(i,t)=>'<a target="_blank" rel="noopener noreferrer" aria-label="Google 地圖 '+places[i][0]+'" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(places[i][1])+'">'+icon(4)+(t||places[i][0])+'</a><button class="showbtn" aria-label="出示日文 '+places[i][0]+'" onclick="showPlace('+i+')">出示</button>';
+const map=(i,t)=>'<span class="placepair"><a target="_blank" rel="noopener noreferrer" aria-label="Google 地圖 '+places[i][0]+'" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(places[i][1])+'">'+icon(4)+(t||places[i][0])+'</a><button class="showbtn" aria-label="出示日文 '+places[i][0]+'" onclick="showPlace('+i+')">出示</button></span>';
 function showPlace(i){let el=$('showcard');el.innerHTML='<div class="jp">'+places[i][1]+'</div><div class="zh">'+places[i][0]+'</div><div class="phrase">ここへ行きたいです。</div><div class="hint">點任意處關閉</div>';el.classList.add('open')}
 function tokyoNow(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());let o={};for(let x of parts)o[x.type]=x.value;return{date:o.year+'-'+o.month+'-'+o.day,mins:(+o.hour%24)*60+(+o.minute)}}
 function minsOf(t){let m=(t||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null}
