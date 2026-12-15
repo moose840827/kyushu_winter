@@ -959,6 +959,14 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jhen
 .bk-pill.grey{background:rgba(120,135,140,.18);color:#50656e}
 @media(max-width:700px){.bk-grid{grid-template-columns:1fr}.bk-price{display:none}.bk-date{min-width:56px}}
 @media(prefers-color-scheme:dark){.bk-chip{color:#9fd8cb}.bk-chip.warn{color:#f2b183}.bk-chip.grey{color:#a9bcc2}.bk-date,.bk-nights b{color:#9fd8cb}.bk-row span,.bk-meta,.bk-price span,.bk-kv span,.bk-st time,.bk-sec small{color:#a9bcc2}.bk-pill{color:#9fd8cb}.bk-pill.grey{color:#a9bcc2}.bk-alert{color:#f5b294}}
+.bookletpanel{display:none;max-width:640px;margin:14px auto 4px;padding:18px;border-radius:20px;background:rgba(20,104,97,.09);border:1px solid rgba(20,60,55,.1);text-align:left;line-height:1.65}
+.bookletpanel.open{display:block}
+.bookletpanel h3{margin:0 0 6px;color:#0d5c55}
+.bookletpanel p{margin:6px 0;font-size:14px}
+.bookletlinks{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.bookletlinks a{padding:10px 16px;border-radius:999px;background:#146861;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px}
+.bookletlinks a.alt{background:#e7492b}
+@media(prefers-color-scheme:dark){.bookletpanel h3{color:#9fd8cb}}
 .offlinenote{display:none;margin:10px 16px 0;padding:10px 14px;border-radius:13px;background:#fff3d6;border:1px solid #ecd9a8;color:#6b5312;font-size:14px;font-weight:600}
 .mapbar{display:flex;align-items:center;gap:14px;padding:13px 18px;background:#f4f8f7;border-top:1px solid #e1ebe8}
 .mapbar b{font-size:15px;white-space:nowrap}
@@ -1035,7 +1043,7 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jhen
 <path fill="#f6f4eb" d="M0 183Q310 164 517 212L824 265H0ZM909 265l291-68v68Z"/>
 <use href="#pine" transform="translate(450 157.3) scale(1.61)"/><use href="#pine" transform="translate(489 173.2) scale(1.41)"/><use href="#pine" transform="translate(532 190.9) scale(1.17)"/><use href="#pine" transform="translate(562 181.0) scale(1.30)"/><use href="#pine" transform="translate(600 165.8) scale(1.50)"/><use href="#pine" transform="translate(645 183.3) scale(1.27)"/><use href="#pine" transform="translate(1025 174.6) scale(1.39)"/><use href="#pine" transform="translate(1084 149.7) scale(1.72)"/><use href="#pine" transform="translate(1115 172.9) scale(1.41)"/><use href="#pine" transform="translate(1152 153.6) scale(1.66)"/><use href="#pine" transform="translate(1190 126.9) scale(2.01)"/><path fill="url(#fade)" d="M0 0H1200V265H0Z"/><path filter="url(#noise)" opacity=".14" d="M0 0H1200V265H0Z"/><g fill="#fff" opacity=".8"><circle class="snow" cx="120" cy="20" r="3" style="animation-duration:14s;animation-delay:-2s"/><circle class="snow" cx="300" cy="10" r="2.4" style="animation-duration:18s;animation-delay:-6s"/><circle class="snow" cx="480" cy="30" r="3.4" style="animation-duration:16s;animation-delay:-1s"/><circle class="snow" cx="660" cy="15" r="2.6" style="animation-duration:20s;animation-delay:-9s"/><circle class="snow" cx="820" cy="25" r="3" style="animation-duration:15s;animation-delay:-4s"/><circle class="snow" cx="980" cy="12" r="2.2" style="animation-duration:19s;animation-delay:-7s"/><circle class="snow" cx="1100" cy="35" r="3.2" style="animation-duration:17s;animation-delay:-3s"/><circle class="snow" cx="220" cy="60" r="2.4" style="animation-duration:21s;animation-delay:-11s"/><circle class="snow" cx="560" cy="55" r="2.8" style="animation-duration:18s;animation-delay:-5s"/><circle class="snow" cx="900" cy="60" r="2.5" style="animation-duration:16s;animation-delay:-8s"/></g>
 </svg>
-<div class="title"><small>KYUSHU WINTER TRIP</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot">行程更新於 2026.12.15 ・ 日本比台灣快 1 小時<button onclick="save()">下載離線手冊</button><button onclick="print()">列印／存成 PDF</button></div></main>
+<div class="title"><small>KYUSHU WINTER TRIP</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot">行程更新於 2026.12.15 ・ 日本比台灣快 1 小時<button onclick="save()">下載離線手冊</button><button onclick="print()">列印／存成 PDF</button><button onclick="document.getElementById('bookletpanel').classList.toggle('open')">印刷 A5 小冊子</button><div class="bookletpanel" id="bookletpanel"><h3>九州冬旅 A5 小冊子（28 頁）</h3><p>整本行程做成騎馬釘小冊子：封面、六天行程、路線圖、住宿預約、清單、日文小抄與筆記頁。</p><div class="bookletlinks"><a href="#" onclick="bookletPrint('print');return false">拼版列印（自己印）</a><a class="alt" href="#" onclick="bookletPrint('read');return false">閱讀版列印／存 PDF</a></div><p><b>自己印：</b>按拼版列印，7 張 A4 橫式、雙面列印選「短邊翻頁」、100% 實際大小，印完對折、中央釘兩針就是 A5 小冊子。</p><p><b>送印刷店：</b>用閱讀版存成 PDF 交給印刷店，說明 A5、騎馬釘、28 頁即可。</p><p>憑證與預約代號不在小冊子裡，仍請看 Notion。</p></div></div></main>
 
 <script>/* Leaflet 1.9.4 (BSD-2-Clause) */
 /* @preserve
@@ -2078,8 +2086,82 @@ $('nav').innerHTML=['每日行程','景點地圖','住宿預約','旅行手冊']
 document.querySelector('.cover').style.display=view===0?'':'none';
 let tn2=tokyoNow(),todayIdx=tn2.date.startsWith('2026-12-')?+tn2.date.slice(-2)-26:-1;
 $('tabs').style.display=view<2?'':'none';$('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>'+(i===todayIdx?'<i class="todaydot"></i>':''),'go(view,'+i+')',d===i)).join(''):'';
-$('body').innerHTML=view===0?itinerary():'<div class="wide'+(view===1?' mapwide':'')+'">'+(view===1?mapView():view===2?bookingView():'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
+$('body').innerHTML=view===0?itinerary():'<div class="wide'+(view===1?' mapwide':'')+'">'+(view===1?mapView():view===2?bookingView():'<div class="card"><h2>印刷 A5 小冊子</h2><p class="sub">28 頁騎馬釘小冊子，整本行程帶著走。</p><div class="bookletlinks"><a href="#" onclick="bookletPrint(\'print\');return false">拼版列印（自己印）</a><a class="alt" href="#" onclick="bookletPrint(\'read\');return false">閱讀版列印／存 PDF</a></div><p class="sub">自己印：7 張 A4 橫式、雙面短邊翻頁、100% 實際大小，對折後中央釘兩針。送印刷店：用閱讀版存成 PDF 交給印刷店，說明 A5 騎馬釘 28 頁。</p></div><div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
 let bd=$('body');bd.classList.remove('pagein');void bd.offsetWidth;bd.classList.add('pagein');if(view===1){search();initMap()}}
+
+function bookletPrint(mode){
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hotels2=['EN HOTEL Hakata','THE BLOSSOM KUMAMOTO','THE ACONCAGUA RESORTS','THE BLOSSOM KUMAMOTO','THE BLOSSOM KUMAMOTO','—'];
+const head=(k,t,sub)=>'<div class="kicker">'+E(k)+'</div><h1>'+E(t)+'</h1><div class="sub">'+E(sub||'')+'</div>';
+const pg=(n,body,cls)=>'<section class="page'+(n%2===0?' even':'')+' '+(cls||'')+'">'+body+(cls?'':'<div class="foot"><span>九州冬旅</span><b>'+n+'</b></div>')+'</section>';
+const entries=list=>list.map(([time,name,desc])=>{let tag=/已(成功)?預約/.test(desc)?'已預約':(/暫定|待確認/.test(desc)?'待確認':'');return '<div class="entry"><span class="time">'+E(time)+'</span>'+(tag?'<span class="tag'+(tag==='待確認'?' warn':'')+'">'+tag+'</span>':'')+'<div class="name">'+E(name)+'</div><div class="desc">'+E(desc.replace(/^已(成功)?預約，?/,''))+'</div></div>'}).join('');
+const day=(n,d,list,part,note)=>pg(n,head('DAY 0'+(d+1)+' ・ 12/'+(26+d)+' 週'+week[d]+(part?'（'+part+'）':''),titles[d],themes[d]+(d===2&&note?'｜'+note:''))+entries(list)+(note&&d!==2?'<div class="note">'+E(note)+'</div>':''));
+const md=s=>'<div class="md">'+s.split('\n').map(raw=>{let line=raw.trim().replaceAll('**','');if(!line||line.startsWith('## '))return'';if(line.startsWith('### '))return'<h3>'+E(line.slice(4))+'</h3>';if(line.startsWith('|')){let cells=line.split('|').slice(1,-1).map(x=>x.trim());if(!cells[0]||cells[0].includes('---'))return'';return'<p>'+E(cells.filter(c=>c&&c!=='—').join('・'))+'</p>'}if(line.includes('https://')){line=line.replace(/https:\/\/\S+/g,'').replace(/^[\s\-🔗：]+/,'');if(!line)return''}if(line.startsWith('- ['))return'<p>☐ '+E(line.slice(5).trim())+'</p>';if(line.startsWith('- '))return'<p>• '+E(line.slice(2))+'</p>';return'<p>'+E(line)+'</p>'}).join('')+'</div>';
+let P=[];
+P.push(pg(1,'<div class="sun"></div><svg style="position:absolute;left:0;bottom:0;width:148mm;height:82mm" viewBox="0 0 148 82" preserveAspectRatio="none"><polygon points="0,52 50,15 82,45 112,20 148,48 148,82 0,82" fill="#2E7D6B"/><polygon points="42,24 50,15 58,24 53,22 50,26 47,22" fill="#F7F3EA"/></svg><div class="inner"><div style="color:#9FD8CB;font-weight:700;letter-spacing:3px;font-size:9pt">KYUSHU WINTER TRIP</div><h1>九州冬旅</h1><div style="font-size:13pt;color:#D9ECE7">六天五夜 ・ 隨行小冊子</div><div class="date">2026.12.26 – 12.31</div></div><div class="bottom"><b>福岡 ・ 太宰府 ・ 柳川 ・ 熊本 ・ 阿蘇 ・ 高千穗</b><br><span style="color:#D9ECE7;font-size:8.5pt">星宇航空往返熊本｜福岡 1 晚・熊本 3 晚・南阿蘇 1 晚</span></div>','cover'));
+let toc=[['每日行程 DAY 1–6','3–12'],['路線總覽與景點索引','13–14'],['住宿預約','15'],['交通、票券與預約狀態','16'],['出發前清單','17'],['天氣與穿搭／行李清單','18–19'],['冬季風險與備援','20'],['每人旅遊預算','21'],['旅行核心戰術','22'],['美食候選','23'],['日文小抄與緊急資訊','24'],['筆記、紀念章與官方連結','25–27']];
+P.push(pg(2,head('CONTENTS','目錄與旅程總覽','日本比台灣快 1 小時・航班採起降地當地時間')+'<div class="toc">'+toc.map(x=>'<div>'+E(x[0])+'<span>'+x[1]+'</span></div>').join('')+'</div><div class="note"><b>出發前待處理</b><br>・ARIAir 直升機時段與價格<br>・高千穗峽划船 11:00／11:30<br>・旅遊保險、日本網卡、Visit Japan Web</div>'));
+P.push(day(3,0,rows[0].slice(0,6),'上'));
+P.push(day(4,0,rows[0].slice(6),'下','當日提醒：'+tips[0]+' 住宿：'+hotels2[0]));
+P.push(day(5,1,rows[1].slice(0,6),'上'));
+P.push(day(6,1,rows[1].slice(6),'下','當日提醒：'+tips[1]+' 住宿：'+hotels2[1]));
+P.push(day(7,2,rows[2],'A 直升機方案','只帶過夜包・12:00 取車'));
+P.push(day(8,2,rows[6],'B 大觀峰方案','停飛備案・租車住宿不變'));
+P.push(day(9,3,rows[3].slice(0,8),'上'));
+P.push(day(10,3,rows[3].slice(8),'下','當日提醒：'+tips[3]+' 住宿：'+hotels2[3]));
+P.push(day(11,4,rows[4],'','當日提醒：'+tips[4]+' 住宿：'+hotels2[4]));
+P.push(day(12,5,rows[5],'','當日提醒：'+tips[5]));
+let pts={'福岡':[36,18],'太宰府':[50,30],'柳川':[42,58],'熊本':[60,92],'阿蘇':[90,80],'南阿蘇':[82,100],'高千穗':[108,112]},order=['福岡','太宰府','柳川','熊本','阿蘇','南阿蘇','高千穗','熊本'];
+let svg='<svg viewBox="0 0 124 128"><path d="M'+order.map(k=>pts[k].join(',')).join(' L')+'" fill="none" stroke="#E7492B" stroke-width="1.2" stroke-dasharray="3 2"/>'+Object.entries(pts).map(([k,[x,y]])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#146861"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="5.5" font-weight="700" fill="#123C37">'+k+'</text>').join('')+'</svg>';
+P.push(pg(13,head('ROUTE MAP','路線總覽','示意位置，非實際道路；導航請用網站地圖')+'<div class="route">'+svg+'</div><ul>'+['12/26 台北 → 熊本 → 福岡','12/27 太宰府 → 柳川 → 熊本','12/28 熊本 → 阿蘇 → 南阿蘇','12/29 南阿蘇 → 高千穗 → 熊本','12/30 熊本市區','12/31 熊本 → 台北'].map(x=>'<li><b>'+E(x)+'</b></li>').join('')+'</ul>'));
+P.push(pg(14,head('PLACES','景點索引','共 '+places.length+' 個地點・詳細位置見網站景點地圖')+'<div class="places">'+places.map((p,i)=>'<div><b>'+String(i+1).padStart(2,'0')+'</b>'+E(p[0])+'</div>').join('')+'</div>'));
+let stays=[['12/26–27','1 晚','EN HOTEL Hakata','舒適雙人房・不含早餐','¥23,279','12/23 扣款'],['12/27–28','1 晚','THE BLOSSOM KUMAMOTO','摩登雙人大床房・不含早餐','¥16,363','12/22 扣款'],['12/28–29','1 晚','THE ACONCAGUA RESORTS','標準雙床房・含早晚餐','¥58,811','12/19 扣款'],['12/29–31','2 晚','THE BLOSSOM KUMAMOTO','摩登雙人大床房・不含早餐','¥35,064','12/24 扣款']];
+P.push(pg(15,head('STAYS','住宿預約','共 5 晚・總價 ¥133,517（約 NT$27,559）・每人約 NT$13,780')+stays.map(x=>'<div class="card"><div class="d">'+x[0]+'　'+x[1]+'</div><h3>'+E(x[2])+'</h3><p>'+E(x[3])+'</p><p class="price">'+x[4]+'　・　'+x[5]+'</p></div>').join('')+'<p style="color:#5B7078;font-size:8.5pt">訂單編號不印在小冊子上，需要時開 Notion 原頁。</p>'));
+let blocks=[['機票',['去程 12/26　JX846 07:30–10:35','回程 12/31　JX847 11:45–13:25']],['鐵路指定席',['12/28 ASO BOY! 09:57 熊本 → 阿蘇｜4号車 10番 C・D','12/29 KAWASEMI YAMASEMI 17:02 阿蘇 → 熊本｜2号車 1番 A・D']],['租車',['12/28 12:00 阿蘇站前取車','12/29 17:00 前還車｜C2 級距・冬季胎已確認','攜帶駕照、日文譯本與預約憑證']],['teamLab 光之祭',['12/26 19:00–20:00 入場・大人 2 枚','警告：入場前不要按「チケットを使用」']],['現場安排',['12/26 九州新幹線（彈性，當日購買）','12/27 柳川暖爐舟（約 12:10，現場安排）','12/31 機場巴士（優先 08:05，現場搭乘）']]];
+P.push(pg(16,head('TRANSPORT & TICKETS','交通、票券與預約狀態','已完成 10 項・待處理 5 項・現場安排 3 項')+blocks.map(([t,ls])=>'<h2 class="sec">'+E(t)+'</h2><ul>'+ls.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>').join('')));
+let wparts=more[5].split('### 衣物 Checklist');
+[[17,'CHECKLIST','出發前清單',more[0]],[18,'WEATHER','天氣與穿搭',wparts[0]],[19,'PACKING','行李清單','### 衣物 Checklist'+wparts[1]],[20,'BACKUP PLANS','冬季風險與備援',more[6]],[21,'BUDGET','每人旅遊預算',more[4]],[22,'STRATEGY','旅行核心戰術',more[7]]].forEach(([n,k,t,c])=>P.push(pg(n,head(k,t)+(n===19?'<div class="twocol">'+md(c)+'</div>':md(c)))));
+let food=notes.map((note,d)=>{let m=note.match(/美食候選\n([\s\S]*?)\n###/);return m?[d,m[1].split('\n').filter(x=>x.trim().startsWith('-')).map(x=>x.replace(/^\s*-\s*/,''))]:null}).filter(Boolean);
+P.push(pg(23,head('FOOD','美食候選','依每日活動範圍整理，營業時間請當日再確認')+food.map(([d,items])=>'<h2 class="sec">DAY 0'+(d+1)+' ・ 12/'+(26+d)+'</h2><ul>'+items.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>').join('')));
+let phrases=[['我想去這裡。','ここへ行きたいです。'],['請問車站在哪裡？','駅はどこですか？'],['我有預約。','予約しています。'],['可以寄放行李嗎？','荷物を預けられますか？'],['請給我收據。','領収書をください。'],['不好意思，請幫幫我。','すみません、助けてください。'],['我身體不舒服。','体調が悪いです。'],['謝謝。','ありがとうございます。']];
+P.push(pg(24,head('JAPANESE','日文小抄與緊急資訊','需要時直接指給對方看')+phrases.map(([z,j])=>'<div class="phrase"><div class="zh">'+E(z)+'</div><div class="ja">'+E(j)+'</div></div>').join('')+'<div class="note"><b>緊急電話（日本）</b><br>警察 110　・　消防／救護 119<br>駐日代表處急難救助：+81-3-3280-7811</div>'));
+P.push(pg(25,head('NOTES','筆記與紀念章','把票根、章和當下的心情留在這裡')+'<div class="lines">'+'<div></div>'.repeat(13)+'</div>'));
+P.push(pg(26,head('STAMPS','紀念章與票根','車站、景點與飯店的章，蓋在這裡')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm">'+'<div style="border:0.4mm dashed #B9CFC9;border-radius:4mm;height:34mm"></div>'.repeat(8)+'</div>'));
+let links=[['九州冬旅網站','moose840827.github.io/kyushu_winter'],['JR 九州預約','train.yoyaku.jrkyushu.co.jp'],['Toyota 租車','rent.toyota.co.jp/zh-tw'],['teamLab 福岡城跡','teamlab.art/jp/e/fukuoka-castle'],['高千穗峽划船','eipro.jp/takachiho1'],['ARIAir 直升機','ariair.arila.co.jp'],['Visit Japan Web','vjw.digital.go.jp']];
+P.push(pg(27,head('LINKS','官方連結','憑證與預約代號請查看 Notion，不印在小冊子上')+'<div class="compact">'+links.map(([a,b])=>'<div class="card"><h3>'+E(a)+'</h3><p>'+E(b)+'</p></div>').join('')+'</div>'));
+P.push(pg(28,'<h1>よい旅を。</h1><p>願每一段路，都剛好趕上想看的風景。</p><div style="height:72mm"></div><p><b style="color:#fff">九州冬旅 ・ 2026.12.26–12.31</b><br>內容依網站目前資料產生，實際時間請核對票券。<br>憑證與預約代號請查看 Notion。</p>','back'));
+let css='*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#22333A;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
++'.page{width:148mm;height:210mm;position:relative;overflow:hidden;background:#F7F3EA;padding:12mm 11mm 13mm 16mm;page-break-after:always}.page.even{padding:12mm 16mm 13mm 11mm}'
++'.kicker{color:#146861;font-weight:700;font-size:8pt;letter-spacing:2px}.kicker:before{content:"";display:block;width:10mm;height:1.6mm;background:#E7492B;border-radius:1mm;margin-bottom:4mm}'
++'h1{font-family:"Noto Serif TC","Songti TC",serif;color:#123C37;font-size:17.5pt;margin:2mm 0 1mm;line-height:1.25}.sub{color:#5B7078;font-size:9pt;margin-bottom:4.5mm}'
++'.foot{position:absolute;bottom:9mm;left:16mm;right:11mm;display:flex;justify-content:space-between;color:#5B7078;font-size:7.5pt}.even .foot{left:11mm;right:16mm;flex-direction:row-reverse}.foot b{color:#146861;font-size:9pt}'
++'.entry{position:relative;padding:0 0 1.35mm 8mm}.entry:before{content:"";position:absolute;left:1.1mm;top:4.5mm;bottom:0;border-left:.7mm solid #C9DCD6}.entry:after{content:"";position:absolute;left:0;top:1mm;width:3mm;height:3mm;border-radius:50%;background:#146861}'
++'.time{color:#E7492B;font-weight:700;font-size:8pt}.tag{float:right;color:#fff;background:#146861;border-radius:3mm;padding:.6mm 2.5mm;font-size:7pt;font-weight:700}.tag.warn{background:#E7492B}'
++'.name{font-weight:700;font-size:10pt;margin:.4mm 0}.desc{color:#5B7078;font-size:7.8pt;line-height:1.4}'
++'.note{background:#FFF3D6;color:#6B5312;border-radius:4mm;padding:3mm 4mm;font-size:8pt;line-height:1.5;margin-top:2mm}'
++'.cover{background:#123C37;color:#fff;padding:0}.cover .inner{padding:30mm 14mm;position:relative;z-index:2}.cover .sun{position:absolute;right:14mm;top:26mm;width:26mm;height:26mm;border-radius:50%;background:#E7492B}.cover h1{color:#fff;font-size:40pt;margin:4mm 0}.cover .date{display:inline-block;background:#E7492B;color:#fff;font-weight:700;border-radius:5mm;padding:2.5mm 6mm;margin-top:8mm}.cover .bottom{position:absolute;left:14mm;bottom:26mm;z-index:2;line-height:1.8}'
++'.toc div{display:flex;justify-content:space-between;padding:2.6mm 0;border-bottom:.3mm solid #DCE6E2;font-weight:700;font-size:10pt}.toc span{color:#5B7078;font-weight:400;font-size:9pt}'
++'.card{background:#EAF2EF;border-radius:4mm;padding:4.5mm 5mm;margin-bottom:4mm}.card .d{color:#146861;font-weight:700;font-size:9pt}.card h3{margin:1.5mm 0;color:#123C37;font-size:12pt}.card p{margin:1mm 0;color:#5B7078;font-size:9pt;line-height:1.55}.card .price{color:#22333A;font-weight:700}'
++'h2.sec{color:#146861;font-size:12pt;margin:5mm 0 2mm}ul{margin:0;padding-left:5mm}li{font-size:9.3pt;line-height:1.65}'
++'.md h3{color:#146861;font-size:10.5pt;margin:3.5mm 0 1.5mm}.md p{font-size:8.2pt;line-height:1.48;margin:1.2mm 0}'
++'.places{column-count:2;column-gap:8mm;font-size:7.7pt;line-height:1.78}.places b{color:#5B7078;font-weight:400;margin-right:2mm}'
++'.phrase{margin-bottom:4.5mm}.phrase .zh{color:#5B7078;font-size:9pt}.phrase .ja{color:#123C37;font-weight:700;font-size:13pt;margin-top:.8mm}'
++'.lines div{border-bottom:.3mm solid #C9DCD6;height:11mm}.back{background:#123C37;color:#fff;padding:34mm 14mm}.back h1{color:#fff;font-size:30pt}.back p{color:#D9ECE7;line-height:1.8;font-size:10pt}'
++'.route{background:#EAF2EF;border-radius:5mm;height:96mm;position:relative;margin-bottom:6mm}.route svg{width:100%;height:100%}'
++'.compact .card{padding:3mm 4mm;margin-bottom:2.5mm}.compact .card h3{font-size:11pt}.twocol .md{column-count:2;column-gap:7mm}';
+let body,pageCss;
+if(mode==='print'){
+ let spreads=[];for(let i=0;i<7;i++){spreads.push([28-2*i,2*i+1]);spreads.push([2*i+2,27-2*i])}
+ body=spreads.map(([a,b])=>'<div class="spread">'+P[a-1]+P[b-1]+'</div>').join('');
+ pageCss='@page{size:A4 landscape;margin:0}.spread{width:297mm;height:210mm;display:flex;page-break-after:always}.spread .page{flex:none;page-break-after:auto}';
+}else{
+ body=P.join('');pageCss='@page{size:A5;margin:0}';
+}
+let w=window.open('','_blank');
+if(!w){alert('瀏覽器擋住了列印視窗，請允許彈出視窗後再按一次。');return}
+w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>九州冬旅 A5 小冊子</title><style>'+pageCss+css+'</style></head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');
+w.document.close();
+}
 
 function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Kyushu-2026.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
