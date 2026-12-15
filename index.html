@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>九州冬旅｜2026 隨行手冊</title><meta name="theme-color" content="#116960"><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>九州冬旅｜2026 隨行手冊</title><meta name="theme-color" content="#116960"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
 <!-- 手機與桌機版面 -->
 <style>
@@ -130,19 +130,12 @@ h2{font-size:21px}
 }
 
 
-.showbtn{background:#fff;border:1px solid #bcd8d4;color:#09675f;padding:6px 10px;font-size:14px;border-radius:9px;min-height:39px}
-#showcard{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;cursor:pointer}
-#showcard.open{display:flex}
-#showcard .jp{font-size:clamp(38px,11vw,76px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}
-#showcard .zh{font-size:20px;color:#555;margin-top:14px}
-#showcard .phrase{font-size:clamp(22px,6vw,34px);margin-top:30px;color:#116960;font-weight:700}
-#showcard .hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));color:#888;font-size:14px}
 .entry.now .stop{background:#eef7f2;border-radius:0 14px 14px 0;box-shadow:inset 3px 0 #148078}
 .entry.now .stop:before{background:#e7492b;border-color:#e7492b}
 .nowtag{font-size:13px;color:#fff;background:#e7492b;padding:4px 8px;border-radius:7px;display:inline-block}
 .codechip{background:#fff8e8;border:1px dashed #d9b96a;color:#7a5a12;padding:6px 11px;font-size:14px;border-radius:9px;min-height:39px;font-family:ui-monospace,Menlo,monospace}
 .nowbtn{background:#e7492b;color:#fff;margin:12px 0 2px}
-@media print{header nav,.tabs,.foot button,.opts,.solid,.showbtn,.nowbtn{display:none!important}body{background:#fff}main{padding:0;width:100%}.cover{border-radius:0}.card,details{break-inside:avoid;border-color:#ccc}.grid{display:block}aside{margin-top:16px}a{background:none;color:#111;padding:2px}}
+@media print{header nav,.tabs,.foot button,.opts,.solid,.nowbtn{display:none!important}body{background:#fff}main{padding:0;width:100%}.cover{border-radius:0}.card,details{break-inside:avoid;border-color:#ccc}.grid{display:block}aside{margin-top:16px}a{background:none;color:#111;padding:2px}}
 
 .entry.locked .stop:before{background:#116960}
 .entry:not(.locked) time{color:#7d8b90}
@@ -158,7 +151,6 @@ header{background:#16262c;border-color:#26383f}
 .tabs .on,.opts .on,.solid{background:#1b7a6e;border-color:#1b7a6e;color:#fff}
 p,.sub,.foot{color:#a9bcb8}
 a{background:#1e3a3a;color:#7fd8c8}
-.showbtn{background:#1a2b31;border-color:#2b4a4a;color:#7fd8c8}
 .opts button{background:#22363d;color:#e8efec}
 .stop{border-color:#2b4a4a}.stop:before{background:#1a2b31;box-shadow:0 0 0 4px #1a2b31}
 .entry.now .stop{background:#21362f}
@@ -196,7 +188,7 @@ h1{font-size:clamp(52px,7vw,92px);letter-spacing:.04em;line-height:1.05}
 nav button{border-radius:999px}
 nav .on{background:#123c37;color:#fff}
 .solid,.nowbtn{background:linear-gradient(135deg,#f0734a,#d94f2a);border-radius:999px;box-shadow:0 12px 26px -12px rgba(217,79,42,.65)}
-.links a,.showbtn,.codechip{border-radius:999px}
+.links a,.codechip,.codeedit{border-radius:999px}
 .entry .stop b{font-size:19px;letter-spacing:.01em}
 .day{letter-spacing:.34em}
 h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:.01em}
@@ -221,10 +213,87 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jhen
 .title{z-index:1}
 @media(max-width:700px){.cover:after{background:linear-gradient(100deg,rgba(250,243,228,.97) 0%,rgba(250,243,228,.9) 42%,rgba(250,243,228,.4) 68%,transparent 88%)}}
 @media (prefers-color-scheme:dark){.cover:after{background:linear-gradient(100deg,rgba(16,29,33,.92) 0%,rgba(16,29,33,.75) 40%,transparent 75%)}}
-.links a{border-radius:12px;min-height:42px;padding:8px 14px}.showbtn{border-radius:999px;min-height:42px;padding:8px 16px}
+.links a{border-radius:12px;min-height:42px;padding:8px 14px}.codeedit{background:#fff;border:1px solid #bcd8d4;color:#09675f;border-radius:999px;min-height:42px;padding:8px 14px}
 .entry{grid-template-columns:72px minmax(0,1fr)}.entry time{padding-right:14px}
 @media(max-width:700px){.entry{grid-template-columns:66px minmax(0,1fr)}.entry time{font-size:15px;padding-right:12px}}
 .stop:before{background:#146861!important;border-color:#146861}.entry.locked .stop{background:linear-gradient(90deg,rgba(20,104,97,.07),transparent 55%);border-left:3px solid #146861;border-radius:0 14px 14px 0;padding-left:22px}.entry.locked .tag{background:#146861;color:#fff;font-weight:700}
+
+/* Interactive route map */
+.mapwide{max-width:1060px}
+.mapcard{padding:0;overflow:hidden}
+.maphead{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.maphead p{max-width:620px}
+.maptools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.maptools button{background:#edf4f2;color:#0d5c55;border:1px solid #cfe3de}
+.maptools button.on{background:#123c37;color:#fff;border-color:#123c37}
+.maptools button.primary{background:linear-gradient(135deg,#f0734a,#d94f2a);color:#fff;border:0;box-shadow:0 10px 22px -12px rgba(217,79,42,.8)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#5b7078}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend .main{background:#116960}.legend .subdot{background:#f0734a}
+#routemap{height:560px;width:100%;z-index:0;background:#dcebe7}
+.mapfallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;color:#49636b;background:linear-gradient(135deg,#e7f2ee,#fff4e2)}
+.leaflet-container{font:inherit}
+.leaflet-div-icon{background:transparent;border:0}
+.leaflet-bar a{padding:0;min-height:0;background:#fff;color:#123c37;border-radius:0}
+.leaflet-control-attribution{font-size:10px}
+.leaflet-control-attribution a{padding:0;min-height:0;background:transparent;color:#52707a}
+.leaflet-tooltip{border:0;border-radius:999px;padding:5px 10px;font-weight:700;color:#123c37;box-shadow:0 8px 22px -10px rgba(18,60,55,.55)}
+.pin span{display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50% 50% 50% 7px;transform:rotate(-45deg);background:#116960;color:#fff;border:2px solid #fff;box-shadow:0 8px 18px -7px rgba(18,60,55,.75);transition:background .18s,box-shadow .18s}
+.pin b{transform:rotate(45deg);font-size:13px;line-height:1}
+.pin.active span{background:#e7492b;box-shadow:0 0 0 6px rgba(231,73,43,.24),0 10px 20px -7px rgba(160,45,20,.8)}
+.dotpin span{display:block;width:14px;height:14px;border-radius:50%;background:#f0734a;border:2px solid #fff;box-shadow:0 5px 12px -4px rgba(120,50,25,.7)}
+.dotpin.active span{background:#123c37;box-shadow:0 0 0 6px rgba(18,60,55,.2)}
+.vehicle{font-size:27px;line-height:1;text-align:center;filter:drop-shadow(0 5px 7px rgba(18,60,55,.45))}
+.route-flow{stroke-dasharray:2 10;animation:routeFlow 1s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-24}}
+.mapbar{display:flex;align-items:center;gap:14px;padding:13px 18px;background:#f4f8f7;border-top:1px solid #e1ebe8}
+.mapbar b{font-size:15px;white-space:nowrap}
+.mapbar span{font-size:13px;color:#5b7078;white-space:nowrap}
+.progress{height:7px;background:#dfeae7;border-radius:999px;flex:1;overflow:hidden;min-width:70px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0734a,#e7492b);border-radius:999px;transition:width .25s}
+.stoprail{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.stopchip{flex:0 0 auto;width:178px;text-align:left;align-items:flex-start;justify-content:flex-start;background:#f4f8f7;border:1px solid #dbe7e4;border-radius:15px;padding:10px 12px;display:block;min-height:72px}
+.stopchip small{display:block;letter-spacing:.08em;color:#e05a35;font-size:11px}
+.stopchip b{display:block;font-size:14px;line-height:1.35;margin:2px 0}
+.stopchip span{display:block;font-size:12px;color:#607680;font-weight:500}
+.stopchip.on{background:#123c37;color:#fff;border-color:#123c37}
+.stopchip.on span{color:#c7d8d4}
+.mapdetail{margin:12px 16px 4px;padding:14px 16px;border-radius:16px;background:#fff8ec;border:1px solid #f0dfbd;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mapdetail h3{margin:0 0 2px}
+.mapdetail p{font-size:14px}
+.mapdetail .links{flex-direction:row;margin:0}
+.searchwrap{padding:10px 24px 20px}
+.placename{padding:0;min-height:0;justify-content:flex-start;text-align:left;font-size:16px;color:#193646}
+.placename:hover{background:transparent;color:#0d6a61;text-decoration:underline}
+@media(max-width:700px){
+ .maphead{padding:18px 16px 12px}
+ .maptools{width:100%}
+ .maptools button{flex:1;padding:8px 6px;font-size:14px}
+ .maptools button.primary{flex:1.45}
+ #routemap{height:440px}
+ .mapbar{padding:11px 14px;gap:10px}
+ .mapbar b{font-size:14px;white-space:normal}
+ .mapbar span{display:none}
+ .stopchip{width:154px}
+ .searchwrap{padding:8px 16px 18px}
+ .mapdetail{margin:10px 12px 2px}
+}
+@media (prefers-color-scheme:dark){
+ .maptools button{background:#22363d;color:#bfe5dc;border-color:#2b4a4a}
+ .maptools button.on{background:#e8efec;color:#123c37}
+ .legend{color:#a9bcb8}
+ .mapbar{background:#16262c;border-color:#26383f}
+ .mapbar span{color:#a9bcb8}
+ .progress{background:#26383f}
+ .stopchip{background:#16262c;border-color:#2b4048;color:#e8efec}
+ .stopchip span{color:#a9bcb8}
+ .stopchip.on{background:#e8efec;color:#123c37}
+ .stopchip.on span{color:#49636b}
+ .mapdetail{background:#2c2a20;border-color:#4a4230}
+ .placename{color:#e8efec}
+}
+@media (prefers-reduced-motion:reduce){.route-flow{animation:none}.progress i{transition:none}}
+@media print{.maptools,.stoprail,.mapbar{display:none!important}#routemap{height:420px}}
 </style>
 
 <header><div><div class="brand"><svg viewBox="0 0 52 40"><circle cx="36" cy="12" r="10" fill="#ed704a"/><path fill="#116960" d="M0 35 20 4 32 21 38 15 52 35Z"/><path fill="white" d="m12 21 8-12 8 12-8-5Z"/></svg>九州冬旅<em>KYUSHU</em></div><nav id="nav"></nav></div></header>
@@ -251,8 +320,9 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jhen
 <path fill="#f6f4eb" d="M0 183Q310 164 517 212L824 265H0ZM909 265l291-68v68Z"/>
 <use href="#pine" transform="translate(450 157.3) scale(1.61)"/><use href="#pine" transform="translate(489 173.2) scale(1.41)"/><use href="#pine" transform="translate(532 190.9) scale(1.17)"/><use href="#pine" transform="translate(562 181.0) scale(1.30)"/><use href="#pine" transform="translate(600 165.8) scale(1.50)"/><use href="#pine" transform="translate(645 183.3) scale(1.27)"/><use href="#pine" transform="translate(1025 174.6) scale(1.39)"/><use href="#pine" transform="translate(1084 149.7) scale(1.72)"/><use href="#pine" transform="translate(1115 172.9) scale(1.41)"/><use href="#pine" transform="translate(1152 153.6) scale(1.66)"/><use href="#pine" transform="translate(1190 126.9) scale(2.01)"/><path fill="url(#fade)" d="M0 0H1200V265H0Z"/><path filter="url(#noise)" opacity=".14" d="M0 0H1200V265H0Z"/><g fill="#fff" opacity=".8"><circle class="snow" cx="120" cy="20" r="3" style="animation-duration:14s;animation-delay:-2s"/><circle class="snow" cx="300" cy="10" r="2.4" style="animation-duration:18s;animation-delay:-6s"/><circle class="snow" cx="480" cy="30" r="3.4" style="animation-duration:16s;animation-delay:-1s"/><circle class="snow" cx="660" cy="15" r="2.6" style="animation-duration:20s;animation-delay:-9s"/><circle class="snow" cx="820" cy="25" r="3" style="animation-duration:15s;animation-delay:-4s"/><circle class="snow" cx="980" cy="12" r="2.2" style="animation-duration:19s;animation-delay:-7s"/><circle class="snow" cx="1100" cy="35" r="3.2" style="animation-duration:17s;animation-delay:-3s"/><circle class="snow" cx="220" cy="60" r="2.4" style="animation-duration:21s;animation-delay:-11s"/><circle class="snow" cx="560" cy="55" r="2.8" style="animation-duration:18s;animation-delay:-5s"/><circle class="snow" cx="900" cy="60" r="2.5" style="animation-duration:16s;animation-delay:-8s"/></g>
 </svg>
-<div class="title"><small>KYUSHU WINTER TRIP</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot">行程更新於 2026.12.15 ・ 日本比台灣快 1 小時<button onclick="save()">下載離線手冊</button><button onclick="print()">列印／存成 PDF</button></div></main><div id="showcard" role="dialog" aria-label="日文出示卡" onclick="this.classList.remove('open')"></div>
+<div class="title"><small>KYUSHU WINTER TRIP</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot">行程更新於 2026.12.15 ・ 日本比台灣快 1 小時<button onclick="save()">下載離線手冊</button><button onclick="print()">列印／存成 PDF</button></div></main>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 // 每日行程、當日指南、旅行手冊、地圖地名。行程最後一組是阿蘇 B 方案。
 const [rows,notes,more,places] = [
@@ -1152,11 +1222,10 @@ const paths=['M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h3m2 0h3M8 17h3','M3 6l6-3 6
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
 const titles=['台北 → 熊本 → 福岡','太宰府 → 柳川 → 熊本','熊本 → 阿蘇 → 南阿蘇','南阿蘇 → 高千穗 → 熊本','熊本市區','熊本 → 台北'],themes=['冬季城市漫遊・光之藝術','古都散策・冬季水鄉','火山地景・空中遊覽・溫泉度假','森林秘境・峽谷遊船・觀光列車','歷史文化・在地美食・年末購物','旅程收尾・回台跨年'],tips=['19:00 進場看 teamLab。新幹線等入境後再買票，晚上記得帶防風外套。','退房時先處理大行李，隨身留一晚用品。柳川遊船後直接經大牟田到熊本。','09:57 搭阿蘇男孩。只帶過夜包，12:00 取車。直升機時段待確認，停飛可切換大觀峰方案。','划船待確認。13:00 離開高千穗，15:30 前還車，16:45 到阿蘇站，17:02 搭翡翠山翡翠。','百貨與餐廳可能提早打烊，先確認年末營業時間。今晚整理行李。','優先搭 08:05 機場巴士，08:25 為備用班次。出發前核對年末班表與站牌。'],hotel=[4,28,35,28,28,0],week='六日一二三四';
 let now=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}),d=now.startsWith('2026-12-')&&+now.slice(-2)>=26?+now.slice(-2)-26:0,view=0,plan=0;
-const map=(i,t)=>'<span class="placepair"><a target="_blank" rel="noopener noreferrer" aria-label="Google 地圖 '+places[i][0]+'" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(places[i][1])+'">'+icon(4)+(t||places[i][0])+'</a><button class="showbtn" aria-label="出示日文 '+places[i][0]+'" onclick="showPlace('+i+')">出示</button></span>';
-function showPlace(i){let el=$('showcard');el.innerHTML='<div class="jp">'+places[i][1]+'</div><div class="zh">'+places[i][0]+'</div><div class="phrase">ここへ行きたいです。</div><div class="hint">點任意處關閉</div>';el.classList.add('open')}
+const map=(i,t)=>'<span class="placepair"><a target="_blank" rel="noopener noreferrer" aria-label="Google 地圖 '+places[i][0]+'" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(places[i][1])+'">'+icon(4)+(t||places[i][0])+'</a></span>';
 function tokyoNow(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());let o={};for(let x of parts)o[x.type]=x.value;return{date:o.year+'-'+o.month+'-'+o.day,mins:(+o.hour%24)*60+(+o.minute)}}
 function minsOf(t){let m=(t||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null}
-function codeChip(key){let v='';try{v=localStorage.getItem('ky26code:'+key)||''}catch{}return v?'<button class="codechip" onclick="copyCode(\''+key+'\')" title="點一下複製">代號 '+v+'</button><button class="showbtn" onclick="editCode(\''+key+'\')" aria-label="修改預約代號">✎</button>':'<button class="codechip" onclick="editCode(\''+key+'\')">＋ 預約代號（只存本機）</button>'}
+function codeChip(key){let v='';try{v=localStorage.getItem('ky26code:'+key)||''}catch{}return v?'<button class="codechip" onclick="copyCode(\''+key+'\')" title="點一下複製">代號 '+v+'</button><button class="codeedit" onclick="editCode(\''+key+'\')" aria-label="修改預約代號">✎</button>':'<button class="codechip" onclick="editCode(\''+key+'\')">＋ 預約代號（只存本機）</button>'}
 function editCode(key){let cur='';try{cur=localStorage.getItem('ky26code:'+key)||''}catch{}let v=prompt('輸入預約代號（只存在這支手機／瀏覽器，不會上傳）',cur);if(v===null)return;try{v.trim()?localStorage.setItem('ky26code:'+key,v.trim()):localStorage.removeItem('ky26code:'+key)}catch{}render()}
 function copyCode(key){let v='';try{v=localStorage.getItem('ky26code:'+key)||''}catch{}if(!v)return;if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>alert('已複製：'+v),()=>prompt('複製預約代號',v));else prompt('複製預約代號',v)}
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(x=>x.open=true));
@@ -1192,9 +1261,39 @@ let [start,end]=t.split('–'),tag=/已預約|已成功預約/.test(c)?'已預�
 let state=idx===nowIdx?'進行中':idx===nextIdx?'接下來':'';
 return '<div class="entry'+(state?' now':'')+(tag==='已預約'?' locked':'')+'" id="entry-'+idx+'"><time>'+start.replace(/ (左右|以後)/,'<span>$1</span>')+'<span>'+(end||'')+'</span></time><div class="stop"><b>'+n+'</b> '+(state?'<span class="nowtag">'+state+'</span> ':'')+(tag?'<span class="tag '+(tag==='已預約'?'':'warn')+'">'+tag+'</span>':'')+'<p>'+c.replace(/^已(成功)?預約，?/,'')+'</p><div class="links">'+(tag==='已預約'?codeChip(d+'-'+(d===2?plan:0)+'-'+idx):'')+ids.map(i=>map(i)).join('')+'</div></div></div>'}).join('')+'</div>'+(d<5?'<button class="solid" onclick="go(0,d+1)">下一天 ・ 12/'+(27+d)+'</button>':'')+'</section><aside><div class="card tip"><h3>'+icon(6)+'今日提醒</h3><p>'+tips[d]+'</p></div>'+(d<5?'<div class="card"><h3>'+icon(5)+'今晚住宿</h3><b>'+places[h][1].replace(' 南阿蘇','')+'</b><p class="sub">'+(h===4?'舒適雙人房・不含早餐':h===28?'摩登雙人大床房・不含早餐':'標準雙床房・含早晚餐')+'</p><div class="links">'+map(h,'Google 地圖')+'</div></div>':'')+'<div class="card"><h3>'+icon(1)+'當日指南</h3><p class="sub">點選行程中的地標即可開啟 Google 地圖。集合點、門市及活動入口請以憑證為準。</p>'+info(d===2?notes[d]:notes[d].replace(/### 🏨 住宿[\s\S]*?(?=###)/,''))+'</div></aside></div>'}
 
+
+// 互動景點地圖：座標依 places 順序，圖釘落在實際位置，弧線表示行程先後順序
+const coords=[[25.07938,121.23484],[32.83465,130.85914],[32.7899,130.6884],[33.59055,130.42107],[33.5898,130.41331],[33.58919,130.39731],[33.58791,130.39613],[33.59004,130.40136],[33.5892,130.40216],[33.5848,130.3855],[33.58489,130.38068],[33.585,130.3838],[33.58506,130.38674],[33.58584,130.37635],[33.59049,130.42132],[33.59289,130.40597],[33.5899,130.4202],[33.51897,130.53233],[33.5212,130.5348],[33.51966,130.53372],[33.5205,130.5343],[33.5202,130.5338],[33.50093,130.51833],[33.16634,130.41763],[33.16757,130.41855],[33.16779,130.41235],[33.15895,130.39477],[33.02754,130.44282],[32.7902,130.6893],[32.7898,130.689],[32.93731,131.07975],[32.9368,131.0788],[32.89644,131.0054],[32.89816,131.01069],[32.88606,131.05373],[32.87238,130.99403],[32.9366,131.0806],[32.9983,131.07058],[32.8848,131.0525],[32.85387,131.15851],[32.8545,131.1605],[32.70188,131.30072],[32.7015,131.30311],[32.7015,131.3018],[32.70188,131.30072],[32.9358,131.0815],[32.93698,131.08084],[32.78978,130.68818],[32.80761,130.70532],[32.80394,130.70373],[32.80054,130.70287],[32.80553,130.71209],[32.80071,130.70937],[32.80236,130.71102],[32.79862,130.70585],[32.78608,130.69177],[32.80394,130.70373],[32.7907,130.68882],[32.7015,131.30311],[32.70057,131.30716],[32.6988,131.3048],[32.70947,131.29175]];
+let routeMap=null,routeStops=[],routeMarkers={},segmentArcs=[],selectedPlace=null,playState=null;
+const dayRows=()=>rows[d===2&&plan?6:d];
+function buildStops(){let out=[];dayRows().forEach((r,idx)=>{let id=r[3][0];if(out.length&&out[out.length-1].id===id)return;out.push({id,time:r[0],title:r[1],desc:r[2],idx})});return out}
+function arcPoints(a,b){let dy=b[0]-a[0],dx=b[1]-a[1],dist=Math.hypot(dx,dy);if(dist<0.002)return[a,b];let off=Math.min(dist*0.16,0.45),c=[(a[0]+b[0])/2-dy/dist*off,(a[1]+b[1])/2+dx/dist*off],pts=[];for(let i=0;i<=28;i++){let t=i/28,u=1-t;pts.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return pts}
+function kmBetween(a,b){let R=6371,la=(b[0]-a[0])*Math.PI/180,lo=(b[1]-a[1])*Math.PI/180,x=Math.sin(la/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(lo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function routeKm(){let km=0;for(let i=0;i<routeStops.length-1;i++)km+=kmBetween(coords[routeStops[i].id],coords[routeStops[i+1].id]);return km}
+function modeIcon(stop){let t=stop.title;if(/星宇|台北 →|熊本 → 台北/.test(t)||(d===5&&stop.id===1))return'✈️';if(/划船|暖爐舟/.test(t))return'🛶';if(/新幹線|ASO BOY|KAWASEMI|博多 → 太宰府|太宰府 →|柳川 →|地下鐵|候車|熊本站 → 熊本城/.test(t))return'🚆';if(/巴士|Bus/.test(t))return'🚌';if(/飯店退房|道之驛阿蘇|Toyota 還車/.test(t))return'📍';if(d===2||d===3)return'🚗';return'📍'}
+function mapView(){let stops=buildStops();return '<div class="card mapcard"><div class="maphead"><div><div class="day">DAY 0'+(d+1)+'　/　12.'+(26+d)+'　星期'+week[d]+'</div><h2>'+titles[d]+'</h2><p>'+themes[d]+'・共 '+stops.length+' 個主要停靠點，依行程順序串成動線。</p><div class="legend"><span><i class="main"></i>主要停靠點（編號）</span><span><i class="subdot"></i>周邊／備選地點</span></div></div><div class="maptools">'+(d===2?button('A 直升機','plan=0;render()',!plan)+button('B 大觀峰','plan=1;render()',plan):'')+'<button class="primary" id="playbtn" onclick="togglePlay()">▶ 播放今日動線</button><button onclick="fitRoute(false)">看全段</button><button onclick="fitRoute(true)">聚焦景點</button></div></div><div id="routemap" aria-label="第 '+(d+1)+' 天景點與行程動線地圖"></div><div class="mapbar"><b id="mapstatus">點編號圖釘或下方停靠點</b><div class="progress"><i id="mapprogress"></i></div><span id="mapdist"></span></div><div class="stoprail" id="stoprail"></div><div class="mapdetail" id="mapdetail"></div><div class="searchwrap"><input aria-label="搜尋六天所有景點" type="search" placeholder="搜尋六天所有景點、車站、餐廳…" oninput="search(this.value)"><div id="results"></div><p class="sub">弧線表示行程的先後順序，不代表實際道路；導航請點 Google 地圖。租車門市、乘車處及市集位置請再核對憑證與公告。</p></div></div>'}
+function renderStopRail(){$('stoprail').innerHTML=routeStops.map((st,i)=>'<button class="stopchip" id="stopchip-'+i+'" onclick="selectPlace('+st.id+','+i+')"><small>STOP '+(i+1)+'・'+st.time+'</small><b>'+places[st.id][0]+'</b><span>'+st.title+'</span></button>').join('')}
+function updateDetail(id,stopIdx){let st=stopIdx>=0?routeStops[stopIdx]:null;$('mapdetail').innerHTML='<div><h3>'+(st?'第 '+(stopIdx+1)+' 站・':'')+places[id][0]+'</h3><p>'+places[id][1]+(st?'　'+st.time+'　'+st.title+'（'+st.desc+'）':'　周邊／備選地點')+'</p></div><div class="links">'+map(id,'Google 地圖')+'</div>'}
+function selectPlace(id,stopIdx=-1,zoom=true,keepPlay=false){if(!keepPlay&&playState){cancelPlay();let btn=$('playbtn');if(btn)btn.textContent='▶ 播放今日動線'}selectedPlace=id;Object.entries(routeMarkers).forEach(([k,m])=>{let el=m.getElement&&m.getElement();if(el)el.classList.toggle('active',+k===id)});document.querySelectorAll('.stopchip').forEach((el,i)=>el.classList.toggle('on',i===stopIdx));let chip=stopIdx>=0&&$('stopchip-'+stopIdx);if(chip&&chip.scrollIntoView)chip.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});updateDetail(id,stopIdx);$('mapstatus').textContent=stopIdx>=0?'第 '+(stopIdx+1)+' 站・'+places[id][0]:places[id][0];if(zoom&&routeMap){let target=id===0?9:Math.min(15,Math.max(routeMap.getZoom(),d===4?14:13));routeMap.flyTo(coords[id],target,{duration:0.9})}}
+function focusPoints(){if(d===0)return routeStops.slice(3);if(d===5)return routeStops.slice(0,-1);return routeStops}
+function fitRoute(focus){if(!routeMap)return;let pts=(focus?focusPoints():routeStops).map(st=>coords[st.id]);routeMap.flyToBounds(L.latLngBounds(pts),{padding:[38,38],maxZoom:d===4?15:(focus?14:12),duration:0.9})}
+function initMap(){routeStops=buildStops();segmentArcs=[];for(let i=0;i<routeStops.length-1;i++)segmentArcs.push(arcPoints(coords[routeStops[i].id],coords[routeStops[i+1].id]));renderStopRail();$('mapdist').textContent='直線串連約 '+Math.round(routeKm())+' km';updateDetail(routeStops[0].id,0);if(!window.L){$('routemap').innerHTML='<div class="mapfallback">地圖暫時載入不了（需要網路）。<br>下方停靠點、搜尋與 Google 地圖按鈕仍可使用。</div>';return}if(routeMap){routeMap.remove();routeMap=null}routeMarkers={};routeMap=L.map('routemap',{scrollWheelZoom:false});let dark=matchMedia('(prefers-color-scheme:dark)').matches;L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'rastertiles/voyager')+'/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(routeMap);routeMap.on('focus',()=>routeMap.scrollWheelZoom.enable());routeMap.on('blur',()=>routeMap.scrollWheelZoom.disable());
+segmentArcs.forEach(pts=>{L.polyline(pts,{color:'#ffffff',weight:7,opacity:0.85,lineCap:'round'}).addTo(routeMap);L.polyline(pts,{color:'#e7492b',weight:3.5,opacity:0.95,lineCap:'round',className:'route-flow'}).addTo(routeMap)});
+let mainIds=new Set(routeStops.map(st=>st.id)),allIds=[...new Set(dayRows().flatMap(r=>r[3]))];
+allIds.filter(id=>!mainIds.has(id)).forEach(id=>{let m=L.marker(coords[id],{icon:L.divIcon({className:'dotpin',html:'<span></span>',iconSize:[14,14],iconAnchor:[7,7]}),title:places[id][0]}).addTo(routeMap);m.bindTooltip(places[id][0],{direction:'top',offset:[0,-8]});m.on('click',()=>selectPlace(id));routeMarkers[id]=m});
+let seen=new Set();routeStops.forEach((st,i)=>{if(seen.has(st.id))return;seen.add(st.id);let m=L.marker(coords[st.id],{icon:L.divIcon({className:'pin',html:'<span><b>'+(i+1)+'</b></span>',iconSize:[31,31],iconAnchor:[15,29]}),title:places[st.id][0],zIndexOffset:100+i}).addTo(routeMap);m.bindTooltip((i+1)+'. '+places[st.id][0],{direction:'top',offset:[0,-28]});m.on('click',()=>selectPlace(st.id,i));routeMarkers[st.id]=m});
+let pts=focusPoints().map(st=>coords[st.id]);routeMap.fitBounds(L.latLngBounds(pts),{padding:[38,38],maxZoom:d===4?15:14});let initialIdx=d===0?3:0;selectPlace(routeStops[initialIdx].id,initialIdx,false,true);setTimeout(()=>routeMap&&routeMap.invalidateSize(),60)}
+function focusPlaceFromSearch(id){let inDay=dayRows().some(r=>r[3].includes(id));if(!inDay){for(let day=0;day<6;day++){let found=rows[day].some(r=>r[3].includes(id));if(found){d=day;if(day===2)plan=0;break}if(day===2&&rows[6].some(r=>r[3].includes(id))){d=2;plan=1;break}}render()}let stopIdx=routeStops.findIndex(st=>st.id===id);setTimeout(()=>{selectPlace(id,stopIdx);let el=$('routemap');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'})},80)}
+function cancelPlay(){if(playState&&playState.raf)cancelAnimationFrame(playState.raf);playState=null}
+function togglePlay(){if(!routeMap)return;if(playState&&playState.playing){playState.playing=false;cancelAnimationFrame(playState.raf);$('playbtn').textContent='▶ 繼續播放';return}if(playState&&!playState.finished){playState.playing=true;playState.last=performance.now();$('playbtn').textContent='⏸ 暫停';playState.raf=requestAnimationFrame(playStep);return}startPlay()}
+function startPlay(){cancelPlay();let marker=L.marker(coords[routeStops[0].id],{icon:L.divIcon({className:'vehicle',html:modeIcon(routeStops[0]),iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:1000}).addTo(routeMap);let done=L.polyline([],{color:'#123c37',weight:5,opacity:0.9,lineCap:'round'}).addTo(routeMap);playState={seg:0,t:0,playing:true,finished:false,last:performance.now(),pauseUntil:0,marker,done,raf:0};$('playbtn').textContent='⏸ 暫停';selectPlace(routeStops[0].id,0,false,true);fitRoute(false);playState.raf=requestAnimationFrame(playStep)}
+function playStep(now){let ps=playState;if(!ps||!ps.playing)return;let dt=Math.min(80,now-ps.last);ps.last=now;if(now<ps.pauseUntil){ps.raf=requestAnimationFrame(playStep);return}let a=routeStops[ps.seg],b=routeStops[ps.seg+1];if(!b){finishPlay();return}let km=kmBetween(coords[a.id],coords[b.id]),dur=Math.max(850,Math.min(2700,750+Math.log10(km+1)*950));ps.t+=dt/dur;let pts=segmentArcs[ps.seg],pos;if(ps.t>=1){pos=coords[b.id]}else{let f=ps.t*(pts.length-1),i=Math.floor(f),fr=f-i,p=pts[i],q=pts[Math.min(i+1,pts.length-1)];pos=[p[0]+(q[0]-p[0])*fr,p[1]+(q[1]-p[1])*fr]}ps.marker.setLatLng(pos);ps.marker.setIcon(L.divIcon({className:'vehicle',html:modeIcon(a),iconSize:[34,34],iconAnchor:[17,17]}));let donePts=[];for(let i=0;i<ps.seg;i++)donePts.push(...segmentArcs[i]);let upto=Math.max(1,Math.round(Math.min(1,ps.t)*(pts.length-1)));donePts.push(...pts.slice(0,upto+1));ps.done.setLatLngs(donePts);$('mapprogress').style.width=((ps.seg+Math.min(1,ps.t))/(routeStops.length-1)*100)+'%';$('mapstatus').textContent=modeIcon(a)+' 前往第 '+(ps.seg+2)+' 站・'+places[b.id][0];if(!routeMap.getBounds().pad(-0.12).contains(pos))routeMap.panTo(pos,{animate:true,duration:0.5});
+if(ps.t>=1){ps.seg++;ps.t=0;ps.pauseUntil=now+520;selectPlace(b.id,ps.seg,false,true);if(ps.seg>=routeStops.length-1){finishPlay();return}let next=routeStops[ps.seg+1];if(kmBetween(coords[b.id],coords[next.id])>70)routeMap.flyToBounds(L.latLngBounds([coords[b.id],coords[next.id]]),{padding:[50,50],duration:0.8});else if(routeMap.getZoom()<11)routeMap.flyTo(coords[b.id],11,{duration:0.8})}ps.raf=requestAnimationFrame(playStep)}
+function finishPlay(){if(!playState)return;playState.playing=false;playState.finished=true;$('mapprogress').style.width='100%';$('mapstatus').textContent='✓ 今日動線播放完成';let btn=$('playbtn');if(btn)btn.textContent='▶ 再播一次'}
+
 function search(q=''){
 let ids=q?places.map((_,i)=>i):[...new Set([...rows[d],...(d===2?rows[6]:[])].flatMap(r=>r[3]))];
-$('results').innerHTML=ids.filter(i=>places[i].join(' ').toLowerCase().includes(q.trim().toLowerCase())).map(i=>'<div class="flex place"><div><b>'+places[i][0]+'</b><p class="sub">'+places[i][1]+'</p></div>'+map(i,'地圖')+'</div>').join('')||'<p>找不到地點，試試較短的名稱。</p>'}
+$('results').innerHTML=ids.filter(i=>places[i].join(' ').toLowerCase().includes(q.trim().toLowerCase())).map(i=>'<div class="flex place"><div><button class="placename" onclick="focusPlaceFromSearch('+i+')">'+places[i][0]+'</button><p class="sub">'+places[i][1]+'</p></div>'+map(i,'地圖')+'</div>').join('')||'<p>找不到地點，試試較短的名稱。</p>'}
 
 
 const reservationInfo=`### ✈️ 機票
@@ -1223,13 +1322,13 @@ const reservationInfo=`### ✈️ 機票
 
 function go(v,i=d){view=v;d=i;render();scrollTo(0,0)}
 
-function render(){
+function render(){cancelPlay();if(routeMap&&view!==1){routeMap.remove();routeMap=null}
 $('nav').innerHTML=['每日行程','景點地圖','預約住宿','旅行手冊'].map((t,i)=>button(icon(i)+t,'go('+i+')',view===i)).join('');
 document.querySelector('.cover').style.display=view===0?'':'none';
 let tn2=tokyoNow(),todayIdx=tn2.date.startsWith('2026-12-')?+tn2.date.slice(-2)-26:-1;
 $('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>'+(i===todayIdx?'<i class="todaydot"></i>':''),'go(view,'+i+')',d===i)).join(''):'';
-$('body').innerHTML=view===0?itinerary():'<div class="wide">'+(view===1?'<div class="card"><h2>'+titles[d]+'</h2><p>地圖以地名搜尋。租車門市、乘車處及市集位置請再核對憑證與公告。</p><input aria-label="搜尋六天所有景點" type="search" placeholder="搜尋六天所有景點、車站、餐廳…" oninput="search(this.value)"><div id="results"></div></div>':view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+'<div class="links">'+[4,28,35].map(i=>map(i)).join('')+'</div>')+fold('租車與自駕路線',section(3)+'<div class="links">'+map(31)+'</div>')+fold('相關預約（Notion 同步）',info(reservationInfo)+'<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://app.notion.com/p/f1afcfcf23a08355947801fb3362833e">在 Notion 查看憑證與預約代號</a></div>')+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
-let bd=$('body');bd.classList.remove('pagein');void bd.offsetWidth;bd.classList.add('pagein');if(view===1)search()}
+$('body').innerHTML=view===0?itinerary():'<div class="wide'+(view===1?' mapwide':'')+'">'+(view===1?mapView():view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+'<div class="links">'+[4,28,35].map(i=>map(i)).join('')+'</div>')+fold('租車與自駕路線',section(3)+'<div class="links">'+map(31)+'</div>')+fold('相關預約（Notion 同步）',info(reservationInfo)+'<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://app.notion.com/p/f1afcfcf23a08355947801fb3362833e">在 Notion 查看憑證與預約代號</a></div>')+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
+let bd=$('body');bd.classList.remove('pagein');void bd.offsetWidth;bd.classList.add('pagein');if(view===1){search();initMap()}}
 
 function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Kyushu-2026.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('date').innerHTML=icon(0)+'2026.12.26 – 12.31　六天五夜';render()
