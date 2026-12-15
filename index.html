@@ -664,7 +664,34 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
 
 <!-- 手機與桌機版面 -->
-<style>.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center}</style><style>.bk-sec{display:block!important}.bk-sec small{display:block;margin-top:3px}.tabs{box-shadow:0 4px 14px -10px rgba(18,60,55,.25)!important;margin-bottom:14px}</style><style>html,body{overflow-x:hidden;max-width:100%}*,*::before,*::after{box-sizing:border-box}img,svg,video{max-width:100%}</style><style>
+<style>
+/* 視認性整體修正：對比、字級、觸控範圍 */
+.sub,p{line-height:1.65}
+.tabs button{min-height:48px}
+nav button{min-height:52px}
+.mapbtn,.codeedit,.foot button{min-height:40px;display:inline-flex;align-items:center}
+.bk-row span,.bk-meta,.legend{font-size:14px}
+.entry time span{font-size:13px}
+html[data-theme="dark"] .kicker,html[data-theme="dark"] .day-kicker{color:#7fd8c8}
+html[data-theme="dark"] .bk-row{background:rgba(159,216,203,.07);border-color:rgba(159,216,203,.16)}
+html[data-theme="dark"] .bk-row b,html[data-theme="dark"] .bk-hotel b,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#f2f6f4}
+html[data-theme="dark"] .bk-chip{background:rgba(159,216,203,.14)}
+html[data-theme="dark"] .bk-chip.warn{background:rgba(242,177,131,.16)}
+html[data-theme="dark"] .bk-chip.grey{background:rgba(169,188,194,.14)}
+html[data-theme="dark"] .bk-pill{background:rgba(159,216,203,.16)}
+html[data-theme="dark"] .bk-pill.grey{background:rgba(169,188,194,.16)}
+html[data-theme="dark"] [style*="color:#c0392b"]{color:#ff9d8a!important}
+html[data-theme="dark"] .entry time{color:#f2b183}
+html[data-theme="dark"] .mapbtn{background:#1e3a3a;color:#9fe8d8;border:1px solid rgba(159,216,203,.35)}
+html[data-theme="dark"] .playbar{background:rgba(10,35,32,.96)}
+html[data-theme="dark"] .stopchip{border-color:#3a565e}
+html[data-theme="dark"] details summary{color:#f2f6f4}
+html[data-theme="dark"] .tablewrap td{color:#dbe7e3}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#16262c;color:#e8efec;border-color:#3a565e}
+html[data-theme="dark"] .card,html[data-theme="dark"] details{border-color:#35525b}
+html[data-theme="dark"] nav button{color:#c3d4d0}
+html[data-theme="dark"] nav button.on{color:#fff}
+</style><style>.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center}</style><style>.bk-sec{display:block!important}.bk-sec small{display:block;margin-top:3px}.tabs{box-shadow:0 4px 14px -10px rgba(18,60,55,.25)!important;margin-bottom:14px}</style><style>html,body{overflow-x:hidden;max-width:100%}*,*::before,*::after{box-sizing:border-box}img,svg,video{max-width:100%}</style><style>
 /* 嚴格換行規則：標題平衡斷行、內文避免孤字、標點不落行首 */
 h1,h2,h3,h4,summary,.day,.kicker{text-wrap:balance;line-break:strict}
 p,li,td,th,.sub,.note,.record,.bk-row,.entry,.card,div,span{text-wrap:pretty;line-break:strict;hanging-punctuation:first last}
