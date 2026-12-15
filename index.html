@@ -921,6 +921,7 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jhen
 .mapmeta{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 0;font-size:13px;color:#5b7078}
 .route-flow{stroke-dasharray:2 10;animation:routeFlow 1s linear infinite}
 @keyframes routeFlow{to{stroke-dashoffset:-24}}
+.errtoast{position:fixed;left:16px;right:16px;bottom:104px;z-index:60;background:#8c2f1b;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 16px 34px -16px rgba(0,0,0,.6)}
 .offlinenote{display:none;margin:10px 16px 0;padding:10px 14px;border-radius:13px;background:#fff3d6;border:1px solid #ecd9a8;color:#6b5312;font-size:14px;font-weight:600}
 .mapbar{display:flex;align-items:center;gap:14px;padding:13px 18px;background:#f4f8f7;border-top:1px solid #e1ebe8}
 .mapbar b{font-size:15px;white-space:nowrap}
@@ -2021,10 +2022,12 @@ function render(){cancelPlay();if(routeMap&&view!==1){routeMap.remove();routeMap
 $('nav').innerHTML=['每日行程','景點地圖','住宿預約','旅行手冊'].map((t,i)=>button(icon(i)+t,'go('+i+')',view===i)).join('');
 document.querySelector('.cover').style.display=view===0?'':'none';
 let tn2=tokyoNow(),todayIdx=tn2.date.startsWith('2026-12-')?+tn2.date.slice(-2)-26:-1;
-$('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>'+(i===todayIdx?'<i class="todaydot"></i>':''),'go(view,'+i+')',d===i)).join(''):'';
+$('tabs').style.display=view<2?'':'none';$('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>'+(i===todayIdx?'<i class="todaydot"></i>':''),'go(view,'+i+')',d===i)).join(''):'';
 $('body').innerHTML=view===0?itinerary():'<div class="wide'+(view===1?' mapwide':'')+'">'+(view===1?mapView():view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+'<div class="links">'+[4,28,35].map(i=>map(i)).join('')+'</div>')+fold('租車與自駕路線',section(3)+'<div class="links">'+map(31)+'</div>')+fold('相關預約（Notion 同步）',info(reservationInfo)+'<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://app.notion.com/p/f1afcfcf23a08355947801fb3362833e">在 Notion 查看憑證與預約代號</a></div>')+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
 let bd=$('body');bd.classList.remove('pagein');void bd.offsetWidth;bd.classList.add('pagein');if(view===1){search();initMap()}}
 
 function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Kyushu-2026.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+window.addEventListener('error',()=>{if(document.querySelector('.errtoast'))return;let t=document.createElement('button');t.className='errtoast';t.textContent='畫面好像出錯了，點這裡重新載入';t.onclick=()=>location.reload();document.body.appendChild(t)});
 $('date').innerHTML=icon(0)+'2026.12.26 – 12.31　六天五夜';render()
 </script></html>
