@@ -182,6 +182,27 @@ input[type=search]{background:#16262c;color:#e8efec;border-color:#2b4a4a}
 label{transition:color .2s,opacity .2s}
 details[open]>*:not(summary){animation:pageIn .25s ease-out}
 @media (prefers-reduced-motion:reduce){.clouds,.train,.snow,#body.pagein,details[open]>*:not(summary){animation:none}}
+
+/* Modern editorial redesign preview */
+body{background:radial-gradient(900px 500px at 85% -5%,#ffe3d3 0,transparent 55%),radial-gradient(800px 600px at -10% 20%,#d9efe9 0,transparent 55%),#f7f6f2}
+header{background:rgba(247,246,242,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(20,60,55,.08);position:sticky;top:0;z-index:10}
+.cover{border-radius:28px;box-shadow:0 24px 60px -24px rgba(18,60,55,.35)}
+h1{font-size:clamp(52px,7vw,92px);letter-spacing:.04em;line-height:1.05}
+.title small{letter-spacing:.42em}
+.card,details{border-radius:24px;border:1px solid rgba(20,60,55,.07);box-shadow:0 10px 34px -18px rgba(18,60,55,.22)}
+.tabs{background:rgba(247,246,242,.75);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(20,60,55,.07);border-radius:999px;padding:6px;top:84px;box-shadow:0 12px 30px -18px rgba(18,60,55,.35)}
+.tabs button{border-radius:999px;border:0;background:transparent}
+.tabs .on{background:linear-gradient(135deg,#146861,#0d4f49);box-shadow:0 8px 20px -8px rgba(13,79,73,.6)}
+nav button{border-radius:999px}
+nav .on{background:#123c37;color:#fff}
+.solid,.nowbtn{background:linear-gradient(135deg,#f0734a,#d94f2a);border-radius:999px;box-shadow:0 12px 26px -12px rgba(217,79,42,.65)}
+.links a,.showbtn,.codechip{border-radius:999px}
+.entry .stop b{font-size:19px;letter-spacing:.01em}
+.day{letter-spacing:.34em}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:.01em}
+.tag{border-radius:999px;padding:4px 10px}
+@media(max-width:700px){.tabs{top:62px}h1{font-size:46px}nav{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5)}}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(900px 500px at 85% -5%,#3a2a22 0,transparent 55%),radial-gradient(800px 600px at -10% 20%,#173a35 0,transparent 55%),#101d21}header{background:rgba(16,29,33,.72)}.tabs{background:rgba(16,29,33,.75)}nav{background:rgba(22,38,44,.85)}}
 </style>
 
 <header><div><div class="brand"><svg viewBox="0 0 52 40"><circle cx="36" cy="12" r="10" fill="#ed704a"/><path fill="#116960" d="M0 35 20 4 32 21 38 15 52 35Z"/><path fill="white" d="m12 21 8-12 8 12-8-5Z"/></svg>九州冬旅<em>KYUSHU</em></div><nav id="nav"></nav></div></header>
