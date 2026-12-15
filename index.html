@@ -1913,7 +1913,7 @@ function codeChip(key){let v='';try{v=localStorage.getItem('ky26code:'+key)||''}
 function editCode(key){let cur='';try{cur=localStorage.getItem('ky26code:'+key)||''}catch{}let v=prompt('輸入預約代號（只存在這支手機／瀏覽器，不會上傳）',cur);if(v===null)return;try{v.trim()?localStorage.setItem('ky26code:'+key,v.trim()):localStorage.removeItem('ky26code:'+key)}catch{}render()}
 function copyCode(key){let v='';try{v=localStorage.getItem('ky26code:'+key)||''}catch{}if(!v)return;if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>alert('已複製：'+v),()=>prompt('複製預約代號',v));else prompt('複製預約代號',v)}
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(x=>x.open=true));
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){let hadController=!!navigator.serviceWorker.controller,refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()})}).catch(()=>{})}
 const button=(t,fn,on)=>'<button class="'+(on?'on':'')+'" aria-pressed="'+!!on+'" onclick="'+fn+'">'+t+'</button>';
 
 function info(s){
