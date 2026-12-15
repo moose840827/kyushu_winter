@@ -3,7 +3,7 @@
 <!-- 手機與桌機版面 -->
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f8f8;color:#193646;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+body{margin:0;background:#f7f6f2;color:#193646;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
 header{background:white;border-bottom:1px solid #dce5e6}
 header>div,main{width:min(1140px,93%);margin:auto}
 header>div,nav,.brand,button,a,.flex,.tabs,.opts,label{display:flex;align-items:center}
@@ -22,7 +22,7 @@ main{padding:22px 0 80px}
 small,.day{font:bold 13px Arial;letter-spacing:2px;color:#146861}
 h1{font:800 clamp(40px,4.5vw,66px)/1.25 "Songti TC","Noto Serif TC",serif;letter-spacing:.11em;margin:6px 0 13px}
 .title div{display:flex;gap:9px;align-items:center;font-weight:600}
-.tabs{position:sticky;top:0;z-index:3;background:#f6f8f8;padding:18px 0;gap:10px}
+.tabs{position:sticky;top:0;z-index:3;background:rgba(247,246,242,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e5e2da;padding:18px 0;gap:10px}
 .tabs button{flex:1;background:white;border:1px solid #dce4e5;gap:0;flex-direction:column;padding:10px 0;font-size:17px;line-height:1.4}
 .tabs span{font-size:14px;font-weight:500}
 .tabs button:hover{border-color:#15736d}
@@ -36,7 +36,7 @@ h3 svg{color:#126b65}
 p{color:#536874}
 .sub{font-size:14px;color:#566e77}
 .entry{display:grid;grid-template-columns:78px 1fr;position:relative}
-.entry time{font:700 19px/1.4 Arial;padding-top:21px}
+.entry time{font-weight:700;font-size:19px;line-height:1.4;padding-top:21px;font-variant-numeric:tabular-nums}
 .entry time span{display:block;font-size:14px;color:#647880;font-weight:400}
 .stop{position:relative;padding:20px 0 18px 25px;border-left:2px solid #d7e6e4}
 .stop:before{content:'';position:absolute;left:-8px;top:28px;width:10px;height:10px;background:#fff;border:2px solid #148078;border-radius:50%;box-shadow:0 0 0 4px white}
@@ -50,7 +50,7 @@ a{background:#eaf5f3;color:#09675f;padding:6px 11px;font-size:14px;border-radius
 a:hover{background:#d4eeea}
 a svg{width:16px}
 .tag{font-size:13px;color:#09665d;background:#dcf2e9;padding:4px 8px;border-radius:7px;display:inline-block}
-.warn{color:#97410f;background:#ffeddb}
+.warn{color:#b23c17;background:#ffe3d6}
 .tip{background:#fff5e7;border-color:#f3e5d2}
 .tip h3{color:#9d471d}
 .tip svg{color:inherit}
@@ -143,6 +143,31 @@ h2{font-size:21px}
 .codechip{background:#fff8e8;border:1px dashed #d9b96a;color:#7a5a12;padding:6px 11px;font-size:14px;border-radius:9px;min-height:39px;font-family:ui-monospace,Menlo,monospace}
 .nowbtn{background:#e7492b;color:#fff;margin:12px 0 2px}
 @media print{header nav,.tabs,.foot button,.opts,.solid,.showbtn,.nowbtn{display:none!important}body{background:#fff}main{padding:0;width:100%}.cover{border-radius:0}.card,details{break-inside:avoid;border-color:#ccc}.grid{display:block}aside{margin-top:16px}a{background:none;color:#111;padding:2px}}
+
+.entry.locked .stop:before{background:#116960}
+.entry:not(.locked) time{color:#7d8b90}
+.tabs button{position:relative}
+.tabs .todaydot{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#ed704a}
+.tabs .on .todaydot{background:#fff}
+@media (prefers-color-scheme:dark){
+body{background:#121f24;color:#e8efec}
+header{background:#16262c;border-color:#26383f}
+.card,details{background:#1a2b31;border-color:#2b4048}
+.tabs{background:rgba(18,31,36,.88);border-color:#26383f}
+.tabs button{background:#1a2b31;border-color:#2b4048;color:#e8efec}
+.tabs .on,.opts .on,.solid{background:#1b7a6e;border-color:#1b7a6e;color:#fff}
+p,.sub,.foot{color:#a9bcb8}
+a{background:#1e3a3a;color:#7fd8c8}
+.showbtn{background:#1a2b31;border-color:#2b4a4a;color:#7fd8c8}
+.opts button{background:#22363d;color:#e8efec}
+.stop{border-color:#2b4a4a}.stop:before{background:#1a2b31;box-shadow:0 0 0 4px #1a2b31}
+.entry.now .stop{background:#21362f}
+.list,.record,label,.place{border-color:#2b4048}
+nav{background:#16262c;border-color:#26383f}
+input[type=search]{background:#16262c;color:#e8efec;border-color:#2b4a4a}
+.tip{background:#2c2a20;border-color:#4a4230}.tip p{color:#d8c9a8}
+.codechip{background:#2c2a20;color:#e5c87a}
+}
 </style>
 
 <header><div><div class="brand"><svg viewBox="0 0 52 40"><circle cx="36" cy="12" r="10" fill="#ed704a"/><path fill="#116960" d="M0 35 20 4 32 21 38 15 52 35Z"/><path fill="white" d="m12 21 8-12 8 12-8-5Z"/></svg>九州冬旅<em>KYUSHU</em></div><nav id="nav"></nav></div></header>
@@ -1108,7 +1133,7 @@ let focusIdx=nowIdx>=0?nowIdx:nextIdx;
 return '<div class="grid"><section class="card"><div class="day">DAY 0'+(d+1)+'　/　12.'+(26+d)+'　星期'+week[d]+'</div><h2>'+titles[d]+'</h2><p>'+themes[d]+'</p>'+(isToday&&focusIdx>=0?'<button class="nowbtn" onclick="document.getElementById(\'entry-'+focusIdx+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">跳至現在</button>':'')+(d===2?'<div class="opts">'+button('A 直升機','plan=0;render()',!plan)+button('B 大觀峰','plan=1;render()',plan)+'</div>':'')+'<div class="list">'+a.map(([t,n,c,ids],idx)=>{
 let [start,end]=t.split('–'),tag=/已預約|已成功預約/.test(c)?'已預約':c.includes('暫定')?'待確認':c.includes('備用')?'備用':'';
 let state=idx===nowIdx?'進行中':idx===nextIdx?'接下來':'';
-return '<div class="entry'+(state?' now':'')+'" id="entry-'+idx+'"><time>'+start.replace(/ (左右|以後)/,'<span>$1</span>')+'<span>'+(end||'')+'</span></time><div class="stop"><b>'+n+'</b> '+(state?'<span class="nowtag">'+state+'</span> ':'')+(tag?'<span class="tag '+(tag==='已預約'?'':'warn')+'">'+tag+'</span>':'')+'<p>'+c.replace(/^已(成功)?預約，?/,'')+'</p><div class="links">'+(tag==='已預約'?codeChip(d+'-'+(d===2?plan:0)+'-'+idx):'')+ids.map(i=>map(i)).join('')+'</div></div></div>'}).join('')+'</div>'+(d<5?'<button class="solid" onclick="go(0,d+1)">下一天 ・ 12/'+(27+d)+'</button>':'')+'</section><aside><div class="card tip"><h3>'+icon(6)+'今日提醒</h3><p>'+tips[d]+'</p></div>'+(d<5?'<div class="card"><h3>'+icon(5)+'今晚住宿</h3><b>'+places[h][1].replace(' 南阿蘇','')+'</b><p class="sub">'+(h===4?'舒適雙人房・不含早餐':h===28?'摩登雙人大床房・不含早餐':'標準雙床房・含早晚餐')+'</p><div class="links">'+map(h,'Google 地圖')+'</div></div>':'')+'<div class="card"><h3>'+icon(1)+'當日指南</h3><p class="sub">點選行程中的地標即可開啟 Google 地圖。集合點、門市及活動入口請以憑證為準。</p>'+info(d===2?notes[d]:notes[d].replace(/### 🏨 住宿[\s\S]*?(?=###)/,''))+'</div></aside></div>'}
+return '<div class="entry'+(state?' now':'')+(tag==='已預約'?' locked':'')+'" id="entry-'+idx+'"><time>'+start.replace(/ (左右|以後)/,'<span>$1</span>')+'<span>'+(end||'')+'</span></time><div class="stop"><b>'+n+'</b> '+(state?'<span class="nowtag">'+state+'</span> ':'')+(tag?'<span class="tag '+(tag==='已預約'?'':'warn')+'">'+tag+'</span>':'')+'<p>'+c.replace(/^已(成功)?預約，?/,'')+'</p><div class="links">'+(tag==='已預約'?codeChip(d+'-'+(d===2?plan:0)+'-'+idx):'')+ids.map(i=>map(i)).join('')+'</div></div></div>'}).join('')+'</div>'+(d<5?'<button class="solid" onclick="go(0,d+1)">下一天 ・ 12/'+(27+d)+'</button>':'')+'</section><aside><div class="card tip"><h3>'+icon(6)+'今日提醒</h3><p>'+tips[d]+'</p></div>'+(d<5?'<div class="card"><h3>'+icon(5)+'今晚住宿</h3><b>'+places[h][1].replace(' 南阿蘇','')+'</b><p class="sub">'+(h===4?'舒適雙人房・不含早餐':h===28?'摩登雙人大床房・不含早餐':'標準雙床房・含早晚餐')+'</p><div class="links">'+map(h,'Google 地圖')+'</div></div>':'')+'<div class="card"><h3>'+icon(1)+'當日指南</h3><p class="sub">點選行程中的地標即可開啟 Google 地圖。集合點、門市及活動入口請以憑證為準。</p>'+info(d===2?notes[d]:notes[d].replace(/### 🏨 住宿[\s\S]*?(?=###)/,''))+'</div></aside></div>'}
 
 function search(q=''){
 let ids=q?places.map((_,i)=>i):[...new Set([...rows[d],...(d===2?rows[6]:[])].flatMap(r=>r[3]))];
@@ -1143,7 +1168,9 @@ function go(v,i=d){view=v;d=i;render();scrollTo(0,0)}
 
 function render(){
 $('nav').innerHTML=['每日行程','景點地圖','預約住宿','旅行手冊'].map((t,i)=>button(icon(i)+t,'go('+i+')',view===i)).join('');
-$('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>','go(view,'+i+')',d===i)).join(''):'';
+document.querySelector('.cover').style.display=view===0?'':'none';
+let tn2=tokyoNow(),todayIdx=tn2.date.startsWith('2026-12-')?+tn2.date.slice(-2)-26:-1;
+$('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>'+(i===todayIdx?'<i class="todaydot"></i>':''),'go(view,'+i+')',d===i)).join(''):'';
 $('body').innerHTML=view===0?itinerary():'<div class="wide">'+(view===1?'<div class="card"><h2>'+titles[d]+'</h2><p>地圖以地名搜尋。租車門市、乘車處及市集位置請再核對憑證與公告。</p><input aria-label="搜尋六天所有景點" type="search" placeholder="搜尋六天所有景點、車站、餐廳…" oninput="search(this.value)"><div id="results"></div></div>':view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+[4,28,35].map(i=>map(i)).join(''))+fold('租車與自駕路線',section(3)+map(31))+fold('相關預約（Notion 同步）',info(reservationInfo))+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
 if(view===1)search()}
 
