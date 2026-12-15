@@ -2192,7 +2192,7 @@ let css='*{box-sizing:border-box}h1,h2,h3{text-wrap:balance;line-break:strict}p,
 +'.compact .card{padding:3mm 4mm;margin-bottom:2.5mm}.compact .card h3{font-size:11pt}.twocol .md{column-count:2;column-gap:7mm}';
 let body,pageCss;
 if(mode==='print'){
- let spreads=[];for(let i=0;i<7;i++){spreads.push([28-2*i,2*i+1]);spreads.push([2*i+2,27-2*i])}
+ let spreads=[];for(let i=0;i<8;i++){spreads.push([32-2*i,2*i+1]);spreads.push([2*i+2,31-2*i])}
  body=spreads.map(([a,b])=>'<div class="spread">'+P[a-1]+P[b-1]+'</div>').join('');
  pageCss='@page{size:A4 landscape;margin:0}.spread{width:297mm;height:210mm;display:flex;page-break-after:always}.spread .page{flex:none;page-break-after:auto}';
 }else{
