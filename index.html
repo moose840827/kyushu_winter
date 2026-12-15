@@ -1114,12 +1114,37 @@ function search(q=''){
 let ids=q?places.map((_,i)=>i):[...new Set([...rows[d],...(d===2?rows[6]:[])].flatMap(r=>r[3]))];
 $('results').innerHTML=ids.filter(i=>places[i].join(' ').toLowerCase().includes(q.trim().toLowerCase())).map(i=>'<div class="flex place"><div><b>'+places[i][0]+'</b><p class="sub">'+places[i][1]+'</p></div>'+map(i,'地圖')+'</div>').join('')||'<p>找不到地點，試試較短的名稱。</p>'}
 
+
+const reservationInfo=`### ✈️ 機票
+- 12/26 星宇 JX846 台北 → 熊本 07:30–10:35（已預約）
+- 12/31 星宇 JX847 熊本 → 台北 11:45–13:25（已預約）
+- 機票憑證圖片在 Notion「相關預約」頁，報到時請開啟原憑證
+### 🚗 租車
+- Toyota Rent-a-Car 阿蘇站前，12/28 12:00 取車、12/29 17:00 前還車
+- C2 級距，冬季胎已確認完成
+- 取車請帶駕照、日文譯本與預約憑證
+### 🚂 鐵路指定席
+- 12/28 特急あそぼーい！1号 熊本 09:57 → 阿蘇 11:22，4号車 10番 C・D（禁煙指定席）
+- 12/29 特急かわせみ やませみ72号 阿蘇 17:02 → 熊本 18:27，2号車 1番 A・D（禁煙指定席）
+### 🏨 飯店
+- 12/26–27 EN HOTEL Hakata（舒適雙人房，¥23,279，12/23 扣款）
+- 12/27–28 THE BLOSSOM KUMAMOTO（摩登雙人大床房，¥16,363，12/22 扣款）
+- 12/28–29 THE ACONCAGUA RESORTS 南阿蘇（標準雙床房・早晚餐，¥58,811，12/19 扣款）
+- 12/29–31 THE BLOSSOM KUMAMOTO（摩登雙人大床房，¥35,064，12/24 扣款）
+### 🎟️ teamLab 福岡城跡 光之祭
+- 12/26 19:00–20:00 入場，大人 2 枚，舞鶴公園 福岡城跡
+- 這是「點按式」電子票，不是 QR code；入場前不要按「チケットを使用」，按了就視同已使用、無法入場
+- 票券連結與查詢編號只放在 Notion，入場時請開啟 Notion 原頁
+### 🔒 憑證與代號
+- 訂單編號、票券連結、QR／憑證圖片不放在這個公開網站
+- 需要隨身查的代號，請用每日行程卡片上的「預約代號」存進手機本機`;
+
 function go(v,i=d){view=v;d=i;render();scrollTo(0,0)}
 
 function render(){
 $('nav').innerHTML=['每日行程','景點地圖','預約住宿','旅行手冊'].map((t,i)=>button(icon(i)+t,'go('+i+')',view===i)).join('');
 $('tabs').innerHTML=view<2?titles.map((t,i)=>button('12/'+(26+i)+'<span>週'+week[i]+'</span>','go(view,'+i+')',d===i)).join(''):'';
-$('body').innerHTML=view===0?itinerary():'<div class="wide">'+(view===1?'<div class="card"><h2>'+titles[d]+'</h2><p>地圖以地名搜尋。租車門市、乘車處及市集位置請再核對憑證與公告。</p><input aria-label="搜尋六天所有景點" type="search" placeholder="搜尋六天所有景點、車站、餐廳…" oninput="search(this.value)"><div id="results"></div></div>':view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+[4,28,35].map(i=>map(i)).join(''))+fold('租車與自駕路線',section(3)+map(31))+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
+$('body').innerHTML=view===0?itinerary():'<div class="wide">'+(view===1?'<div class="card"><h2>'+titles[d]+'</h2><p>地圖以地名搜尋。租車門市、乘車處及市集位置請再核對憑證與公告。</p><input aria-label="搜尋六天所有景點" type="search" placeholder="搜尋六天所有景點、車站、餐廳…" oninput="search(this.value)"><div id="results"></div></div>':view===2?'<div class="card tip"><h3>待確認的體驗</h3>12/28 直升機約 13:00 ・ 12/29 高千穗划船優先 11:00，備選 11:30。冬季胎已確認完成。</div>'+fold('住宿明細與房價',section(2)+[4,28,35].map(i=>map(i)).join(''))+fold('租車與自駕路線',section(3)+map(31))+fold('相關預約（Notion 同步）',info(reservationInfo))+'<div class="card"><h2>預約管理</h2><p class="sub">依 12/15 行程資料整理，實際時間請核對票券。</p>'+section(1)+'</div>':'<div class="card"><h2>六天五夜 ・ 旅行手冊</h2><p>星宇航空往返熊本，福岡 1 晚、熊本 3 晚、南阿蘇 1 晚。每人預估 NT$60,030。</p><p class="sub">航班採起降地當地時間。勾選紀錄只儲存在本機瀏覽器。</p></div>'+[0,5,6,4,7].map((i,k)=>fold(['出發前確認清單','氣溫、穿搭與行李清單','突發狀況與官方資訊','每人預算與費用明細','行李寄放與旅行策略'][k],section(i))).join(''))+'</div>';
 if(view===1)search()}
 
 function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Kyushu-2026.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
