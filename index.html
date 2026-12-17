@@ -669,6 +669,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .card,details{border-radius:var(--radius-card);box-shadow:none}
 .tabs button,nav button,.opts button,.links a,.mapbtn,.maptools button,.book-actions button,.nowbtn{border-radius:var(--radius-btn)}
 .kicker,.day,.title small{letter-spacing:.14em;text-transform:uppercase}
+
+/* === Mobile compact: fewer layers, shelf content sooner === */
+@media(max-width:700px){
+  header{padding:8px 12px}
+  .cover{height:152px;border-radius:16px}
+  .cover .title h1{font-size:30px;margin:4px 0 6px}
+  .tabs{padding:6px;gap:2px}
+  .tabs button{padding:7px 4px;font-size:13px}
+  .tabs button span{font-size:11px}
+  .card,details{padding:14px;border-radius:14px}
+  .opts button,.links a,.mapbtn{padding:7px 11px;font-size:13px}
+  .entry .stop{padding:10px 12px}
+  nav button{padding:7px 2px;font-size:12px}
+}
 </style>
 
 <!-- 手機與桌機版面 -->
@@ -1199,7 +1213,7 @@ html[data-theme="dark"] dialog#codeDialog .dlg-del{background:#3b2c2b;color:#ffc
 <path fill="#faf9f6" d="M0 183Q310 164 517 212L824 265H0ZM909 265l291-68v68Z"/>
 <use href="#pine" transform="translate(450 157.3) scale(1.61)"/><use href="#pine" transform="translate(489 173.2) scale(1.41)"/><use href="#pine" transform="translate(532 190.9) scale(1.17)"/><use href="#pine" transform="translate(562 181.0) scale(1.30)"/><use href="#pine" transform="translate(600 165.8) scale(1.50)"/><use href="#pine" transform="translate(645 183.3) scale(1.27)"/><use href="#pine" transform="translate(1025 174.6) scale(1.39)"/><use href="#pine" transform="translate(1084 149.7) scale(1.72)"/><use href="#pine" transform="translate(1115 172.9) scale(1.41)"/><use href="#pine" transform="translate(1152 153.6) scale(1.66)"/><use href="#pine" transform="translate(1190 126.9) scale(2.01)"/><path fill="url(#fade)" opacity=".12" d="M0 0H1200V265H0Z"/><path filter="url(#noise)" opacity=".14" d="M0 0H1200V265H0Z"/><g fill="#fff" opacity=".8"><circle class="snow" cx="120" cy="20" r="3" style="animation-duration:14s;animation-delay:-2s"/><circle class="snow" cx="300" cy="10" r="2.4" style="animation-duration:18s;animation-delay:-6s"/><circle class="snow" cx="480" cy="30" r="3.4" style="animation-duration:16s;animation-delay:-1s"/><circle class="snow" cx="660" cy="15" r="2.6" style="animation-duration:20s;animation-delay:-9s"/><circle class="snow" cx="820" cy="25" r="3" style="animation-duration:15s;animation-delay:-4s"/><circle class="snow" cx="980" cy="12" r="2.2" style="animation-duration:19s;animation-delay:-7s"/><circle class="snow" cx="1100" cy="35" r="3.2" style="animation-duration:17s;animation-delay:-3s"/><circle class="snow" cx="220" cy="60" r="2.4" style="animation-duration:21s;animation-delay:-11s"/><circle class="snow" cx="560" cy="55" r="2.8" style="animation-duration:18s;animation-delay:-5s"/><circle class="snow" cx="900" cy="60" r="2.5" style="animation-duration:16s;animation-delay:-8s"/></g>
 </svg>
-<div class="title"><small><span class="series-no">03</span> TRAVEL FRAGMENTS · WINTER</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot"><span class="footmeta"><span>V83 TRAVEL READY</span> ・ <span>行程資料 2026.12.15</span> ・ <span>日本比台灣快 1 小時</span></span><details class="site-tools"><summary>網站工具</summary><div class="site-tool-list"><button onclick="save()">下載離線網站</button><button onclick="print()">列印目前網頁</button><button onclick="go(3);document.querySelector('.book-tools').open=true;document.querySelector('.book-tools').scrollIntoView({block:'center'})">旅行手冊 PDF / 印刷</button></div></details></div></main><dialog id="codeDialog"><form method="dialog"><h3 id="codeDlgTitle">預約代號</h3><p class="sub">只儲存在這支手機／瀏覽器本機，不會上傳至公開網站。</p><input type="text" id="codeDlgInput" placeholder="輸入預約編號或備註…"><div class="dlg-acts"><button type="button" class="dlg-del" id="codeDlgClear">清除</button><button type="button" onclick="document.getElementById('codeDialog').close()">取消</button><button type="submit" class="dlg-save">儲存</button></div></form></dialog>
+<div class="title"><small><span class="series-no">03</span> TRAVEL FRAGMENTS · WINTER</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot"><span class="footmeta"><span>V84 TRAVEL READY</span> ・ <span>行程資料 2026.12.15</span> ・ <span>日本比台灣快 1 小時</span></span><details class="site-tools"><summary>網站工具</summary><div class="site-tool-list"><button onclick="save()">下載離線網站</button><button onclick="print()">列印目前網頁</button><button onclick="go(3);document.querySelector('.book-tools').open=true;document.querySelector('.book-tools').scrollIntoView({block:'center'})">旅行手冊 PDF / 印刷</button></div></details></div></main><dialog id="codeDialog"><form method="dialog"><h3 id="codeDlgTitle">預約代號</h3><p class="sub">只儲存在這支手機／瀏覽器本機，不會上傳至公開網站。</p><input type="text" id="codeDlgInput" placeholder="輸入預約編號或備註…"><div class="dlg-acts"><button type="button" class="dlg-del" id="codeDlgClear">清除</button><button type="button" onclick="document.getElementById('codeDialog').close()">取消</button><button type="submit" class="dlg-save">儲存</button></div></form></dialog>
 
 <script>/* Leaflet 1.9.4 (BSD-2-Clause) */
 /* @preserve
