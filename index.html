@@ -1191,7 +1191,7 @@ html[data-theme="dark"] dialog#codeDialog .dlg-del{background:#3b2c2b;color:#ffc
 <path fill="#faf9f6" d="M0 183Q310 164 517 212L824 265H0ZM909 265l291-68v68Z"/>
 <use href="#pine" transform="translate(450 157.3) scale(1.61)"/><use href="#pine" transform="translate(489 173.2) scale(1.41)"/><use href="#pine" transform="translate(532 190.9) scale(1.17)"/><use href="#pine" transform="translate(562 181.0) scale(1.30)"/><use href="#pine" transform="translate(600 165.8) scale(1.50)"/><use href="#pine" transform="translate(645 183.3) scale(1.27)"/><use href="#pine" transform="translate(1025 174.6) scale(1.39)"/><use href="#pine" transform="translate(1084 149.7) scale(1.72)"/><use href="#pine" transform="translate(1115 172.9) scale(1.41)"/><use href="#pine" transform="translate(1152 153.6) scale(1.66)"/><use href="#pine" transform="translate(1190 126.9) scale(2.01)"/><path fill="url(#fade)" opacity=".12" d="M0 0H1200V265H0Z"/><path filter="url(#noise)" opacity=".14" d="M0 0H1200V265H0Z"/><g fill="#fff" opacity=".8"><circle class="snow" cx="120" cy="20" r="3" style="animation-duration:14s;animation-delay:-2s"/><circle class="snow" cx="300" cy="10" r="2.4" style="animation-duration:18s;animation-delay:-6s"/><circle class="snow" cx="480" cy="30" r="3.4" style="animation-duration:16s;animation-delay:-1s"/><circle class="snow" cx="660" cy="15" r="2.6" style="animation-duration:20s;animation-delay:-9s"/><circle class="snow" cx="820" cy="25" r="3" style="animation-duration:15s;animation-delay:-4s"/><circle class="snow" cx="980" cy="12" r="2.2" style="animation-duration:19s;animation-delay:-7s"/><circle class="snow" cx="1100" cy="35" r="3.2" style="animation-duration:17s;animation-delay:-3s"/><circle class="snow" cx="220" cy="60" r="2.4" style="animation-duration:21s;animation-delay:-11s"/><circle class="snow" cx="560" cy="55" r="2.8" style="animation-duration:18s;animation-delay:-5s"/><circle class="snow" cx="900" cy="60" r="2.5" style="animation-duration:16s;animation-delay:-8s"/></g>
 </svg>
-<div class="title"><small><span class="series-no">03</span> TRAVEL FRAGMENTS · WINTER</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot"><span class="footmeta"><span>V79 TRAVEL READY</span> ・ <span>行程資料 2026.12.15</span> ・ <span>日本比台灣快 1 小時</span></span><details class="site-tools"><summary>網站工具</summary><div class="site-tool-list"><button onclick="save()">下載離線網站</button><button onclick="print()">列印目前網頁</button><button onclick="go(3);document.querySelector('.book-tools').open=true;document.querySelector('.book-tools').scrollIntoView({block:'center'})">旅行手冊 PDF / 印刷</button></div></details></div></main><dialog id="codeDialog"><form method="dialog"><h3 id="codeDlgTitle">預約代號</h3><p class="sub">只儲存在這支手機／瀏覽器本機，不會上傳至公開網站。</p><input type="text" id="codeDlgInput" placeholder="輸入預約編號或備註…"><div class="dlg-acts"><button type="button" class="dlg-del" id="codeDlgClear">清除</button><button type="button" onclick="document.getElementById('codeDialog').close()">取消</button><button type="submit" class="dlg-save">儲存</button></div></form></dialog>
+<div class="title"><small><span class="series-no">03</span> TRAVEL FRAGMENTS · WINTER</small><h1>九州冬之旅</h1><div id="date"></div></div></div><div id="tabs" class="tabs"></div><div id="body"></div><div class="foot"><span class="footmeta"><span>V80 TRAVEL READY</span> ・ <span>行程資料 2026.12.15</span> ・ <span>日本比台灣快 1 小時</span></span><details class="site-tools"><summary>網站工具</summary><div class="site-tool-list"><button onclick="save()">下載離線網站</button><button onclick="print()">列印目前網頁</button><button onclick="go(3);document.querySelector('.book-tools').open=true;document.querySelector('.book-tools').scrollIntoView({block:'center'})">旅行手冊 PDF / 印刷</button></div></details></div></main><dialog id="codeDialog"><form method="dialog"><h3 id="codeDlgTitle">預約代號</h3><p class="sub">只儲存在這支手機／瀏覽器本機，不會上傳至公開網站。</p><input type="text" id="codeDlgInput" placeholder="輸入預約編號或備註…"><div class="dlg-acts"><button type="button" class="dlg-del" id="codeDlgClear">清除</button><button type="button" onclick="document.getElementById('codeDialog').close()">取消</button><button type="submit" class="dlg-save">儲存</button></div></form></dialog>
 
 <script>/* Leaflet 1.9.4 (BSD-2-Clause) */
 /* @preserve
@@ -2264,6 +2264,40 @@ function delExpense(id){
   try{localStorage.setItem('ky26exp_list',JSON.stringify(list))}catch{}
   render();
 }
+
+function copySettlement(btn){
+  let {list,rate,people}=getExpData();
+  if(!list.length){btn.textContent='尚無紀錄';setTimeout(()=>btn.textContent='複製結算明細',1600);return}
+  let jpy=0,twd=0;const paid={};
+  list.forEach(x=>{const v=x.cur==='JPY'?x.amt*rate:x.amt;if(x.cur==='JPY')jpy+=x.amt;twd+=v;const who=(x.payer||'共同').trim();if(who&&who!=='共同')paid[who]=(paid[who]||0)+v});
+  const per=twd/people;
+  const lines=['🧾 九州冬旅 結算明細','總花費 NT$'+Math.round(twd).toLocaleString()+(jpy?'（¥'+Math.round(jpy).toLocaleString()+'，匯率 '+rate+'）':''),'每人均攤（'+people+'人）NT$'+Math.round(per).toLocaleString()];
+  const names=Object.keys(paid);
+  if(names.length){
+    lines.push('','— 墊付 —');
+    names.forEach(n=>lines.push(n+' NT$'+Math.round(paid[n]).toLocaleString()));
+    const bal=names.map(n=>({n,v:paid[n]-per}));
+    const unnamed=people-names.length;
+    for(let i=0;i<unnamed;i++)bal.push({n:unnamed===1?'另一位':'同行者'+(i+1),v:-per});
+    const debt=bal.filter(x=>x.v<-0.5).map(x=>({n:x.n,v:-x.v})),cred=bal.filter(x=>x.v>0.5).map(x=>({n:x.n,v:x.v}));
+    if(debt.length&&cred.length){
+      lines.push('','— 結算 —');
+      debt.forEach(d=>{while(d.v>0.5&&cred.length){const c=cred[0],pay=Math.min(d.v,c.v);lines.push(d.n+' → '+c.n+' NT$'+Math.round(pay).toLocaleString());d.v-=pay;c.v-=pay;if(c.v<=0.5)cred.shift()}});
+    }
+  }
+  lines.push('','— 明細 —');
+  [...list].reverse().forEach(x=>lines.push(x.date+' '+x.item+' '+(x.cur==='JPY'?'¥'+Math.round(x.amt).toLocaleString():'NT$'+Math.round(x.amt).toLocaleString())+'（'+(x.payer||'共同')+'）'));
+  const text=lines.join('\n');
+  const done=()=>{btn.textContent='已複製 ✓';setTimeout(()=>btn.textContent='複製結算明細',1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done))}
+  else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch{prompt('複製結算明細：',text)}
+  ta.remove();
+}
 function expenseCard(){
   let {list,rate,people}=getExpData();
   let jpySum=0,twdSum=0;
@@ -2272,6 +2306,7 @@ function expenseCard(){
   let daysOpts=['12/26','12/27','12/28','12/29','12/30','12/31','行前'].map(x=>'<option value="'+x+'">'+x+'</option>').join('');
   return '<div class="card"><div class="exp-head"><div><h2>旅途記帳與分攤</h2><p class="sub">本機即時紀錄，自動換算台幣與每人均攤。</p></div><div class="exp-cfg"><span>匯率 1 JPY =</span><input type="number" step="0.001" min="0.01" value="'+rate+'" onchange="saveExpCfg(this.value,'+people+')"><span>人數</span><input type="number" min="1" max="20" value="'+people+'" onchange="saveExpCfg('+rate+',this.value)"></div></div>'
   +'<div class="exp-sum"><div class="exp-stat"><small>日圓總計</small><b>¥'+Math.round(jpySum).toLocaleString()+'</b></div><div class="exp-stat"><small>折合台幣總計</small><b>NT$'+Math.round(twdSum).toLocaleString()+'</b></div><div class="exp-stat"><small>每人均攤（'+people+'人）</small><b>NT$'+per.toLocaleString()+'</b></div></div>'
+  +'<div style="margin:10px 0"><button type="button" onclick="copySettlement(this)" style="padding:9px 16px;border-radius:10px;border:1px solid var(--line,#d8d2c4);background:transparent;font-weight:600;cursor:pointer">複製結算明細</button></div>'
   +'<form class="exp-form" onsubmit="addExpense(event)"><select name="date">'+daysOpts+'</select><input name="item" required placeholder="項目（如：鰻魚飯、油資）"><select name="cur"><option value="JPY">JPY ¥</option><option value="TWD">TWD $</option></select><input name="amt" type="number" step="any" min="1" required placeholder="金額"><input name="payer" placeholder="付款人"><button type="submit">＋ 記一筆</button></form>'
   +'<div class="exp-list">'+(list.length?list.map(x=>{let twd=Math.round(x.cur==='JPY'?x.amt*rate:x.amt);return '<div class="exp-item"><div class="exp-main"><b>'+x.item.replaceAll('<','&lt;')+'</b><span>'+x.date+' ・ 付款人：'+x.payer.replaceAll('<','&lt;')+'</span></div><div class="exp-amt">'+(x.cur==='JPY'?'¥'+Math.round(x.amt).toLocaleString():'NT$'+Math.round(x.amt).toLocaleString())+'<small>≈ NT$'+twd.toLocaleString()+'</small></div><button type="button" class="exp-rm" onclick="delExpense('+x.id+')">刪除</button></div>'}).join(''):'<p class="sub" style="margin:6px 0">尚未有花費紀錄，上方輸入金額即可開始記帳。</p>')+'</div></div>';
 }
